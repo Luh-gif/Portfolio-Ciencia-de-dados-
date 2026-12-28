@@ -1,68 +1,76 @@
-#  Portfólio de Ciência de Dados: Projetos Técnicos
+# Portfólio de dados — Lucas Nascimento Oliveira
 
-🌐 **Language / Idioma:** [English Version 🇺🇸](https://github.com/Luh-gif/Data-Science-Portfolio) | Português 🇧🇷
+Sou profissional de **administração há mais de 5 anos**, com cabeça de
+**finanças e auditoria**, migrando para ciência e análise de dados. Em dados,
+sou júnior — e este portfólio é apresentado exatamente assim: estudos de
+caso auditados, com método, evidência salva e limites declarados.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)
-![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange?style=for-the-badge&logo=scikit-learn&logoColor=white)
-![Google BigQuery](https://img.shields.io/badge/Google%20BigQuery-SQL%20%26%20ML-blue?style=for-the-badge&logo=google-cloud&logoColor=white)
+> **Nota de honestidade (reforma de dezembro/2026):** uma versão anterior
+> deste portfólio afirmava impactos como "R$ 7,2M+", "82% de acurácia" e
+> economias milionárias que o código não sustentava. Auditei projeto a
+> projeto, rodei tudo de novo, salvei as métricas e removi o que não tinha
+> lastro. Cada projeto abaixo mostra a pergunta de negócio, o raciocínio,
+> o resultado com evidência e o que **não** dá para concluir. Prefiro um
+> número pequeno e defensável a um número grande inventado.
 
-**Autor:** Lucas Nascimento Oliveira  
-**Postura:** Cientista de Dados
+## Como eu trabalho
 
-> [!IMPORTANT]
-> **Impacto Estimado em Cenário Simulado:** 
-> Este portfólio demonstra a aplicação prática de técnicas de ciência de dados voltadas à otimização de processos de negócios e mitigação de riscos, estimadas em até **R$ 7,2M+** de valor projetado sob cenários simulados (estudos de caso), com potencial de redução de OPEX de até **15%** e acurácia preditiva simulada de **82%** em decisões críticas.
-> 
-> * **Metodologia de Impacto (R$ 7,2M+ - Estimativa em Cenário Simulado):**
->   * **R$ 4,8M (US$ 960k):** Receita anual projetada e protegida sob cenário simulado de malha aérea através do modelo de mitigação preditiva de atrasos severos (*Aviation Ops Risk*).
->   * **R$ 2,4M:** Economia estimada em simulação de glosas de faturamento e erros de lançamento médico identificados por IA de detecção de anomalias (*Hospital Risk Audit*).
+1. **Contexto antes de código:** leio o negócio e entendo o que está
+   acontecendo antes de rodar qualquer análise.
+2. **Pergunta certa:** formulo a pergunta que o cliente realmente precisa
+   responder, em dinheiro ou risco.
+3. **Evidência salva:** métrica sem tabela de resultado ao lado não vira
+   afirmação. Premissa de cenário é mostrada como premissa.
+4. **Limite declarado:** digo o que os dados não permitem concluir.
 
-```mermaid
-graph TD
-    A["Ecossistema de Dados: Impacto Projetado R$ 7.2M+ (Cenário Simulado)"] --> B["Mitigação Estimada de Riscos Logísticos R$ 4.8M"]
-    A --> C["Blindagem Estimada de Faturamento na Saúde R$ 2.4M"]
-    B --> B1[Previsão de Atrasos com Random Forest]
-    B --> B2[Explicabilidade das Causas via SHAP]
-    C --> C1[Detecção de Glosas/Duplicidades por IA]
-    C --> C2[Auditoria Automatizada via Isolation Forest]
+## Projetos por problema de negócio
+
+| Problema | Projeto | O que foi feito | Resultado com evidência |
+|---|---|---|---|
+| Risco operacional | [Previsão de atraso severo de voo](Senior/Projeto%20Senior%2006/walkthrough.md) | Random Forest + SHAP vs. baseline, base simulada de 800 voos | AUC 0,528 em teste: **não prevê melhor que o acaso** nesta base simulada — conclusão honesta documentada |
+| Auditoria | [Triagem de auditoria com Isolation Forest](Senior/Projeto%20Senior%2005/walkthrough.md) | Fila de revisão priorizada por anomalia, base pública de custo de saúde | 67 de 1.338 registros priorizados; mediana US$ 40.904 vs. US$ 8.825; anomalia ≠ fraude |
+| Fraude | [Diagnóstico de fraude em transações (PaySim/SQL)](Senior/Projeto%20Senior%2008%20-%20Fraude%20BigQuery/walkthrough.md) | SQL analítico pronto para BigQuery/DuckDB, com avaliação de regra e padrão de esvaziamento | Base bruta fora do repo: **nenhum número reproduzível** sem ela — documentado, sem invenção |
+| Valor do cliente | [LTV com janelas separadas](Senior/Projeto%20Senior%2007/walkthrough.md) | SQL corrigido (observação 90d → previsão 180d) + simulação didática local rotulada | Na simulação: R² 0,83 com vazamento vs. 0,17 no modelo correto — a lição do projeto |
+| Clientes | [Segmentação de consumidores](Pleno/Projeto%20Pleno%2004/walkthrough.md) | K-Means com escolha de k por silhouette e teste de estabilidade | Silhouette ~0,03 e ARI ~0: **a base não tem grupos naturais**; personas antigas removidas |
+| Preços | [Benchmarking de cesta de alimentos](Pleno/Projeto%20Pleno%2003/walkthrough.md) | Preço de 14 itens em 122 cidades/80 países (Numbeo), 6 meses | Cesta média US$ 9,56; cidade mais cara ≈7× a mais barata; não é market basket |
+| Preços | [Monitoramento de preço de combustível](Junior/Projeto%2002%20Junior/walkthrough.md) | 371 mil registros, índice de competitividade por combustível×semana, junção corrigida | Prêmio de marca ~4p; supermercados abaixo da mediana; alta de 17–31% no período |
+| Expansão | [Retrato da rede de postos (UK)](Junior/Projeto%2001%20Junior/walkthrough.md) | 7.828 postos: marcas, serviços registrados, fechados | Top 3 marcas = 38,8%; EV ausente na fonte (limite, não gap); 27 fechados temporários |
+
+Visão consolidada do método e das decisões: [walkthrough_mestre.md](walkthrough_mestre.md).
+
+## O que eu posso fazer por uma empresa
+
+- **Organização e análise financeira:** fluxo de caixa, contas a pagar e
+  receber, conciliação e conferência de números com cabeça de auditoria.
+- **Diagnóstico com dados:** onde o dinheiro vaza, quais clientes/produtos
+  sustentam a margem, quais registros merecem auditoria primeiro.
+- **Monitoramento de preços e concorrência** com indicadores simples e
+  defensáveis.
+- **Automação de rotinas administrativas e financeiras** com planilhas,
+  Python/SQL e IA aplicada ao processo — sempre com a conta mostrada.
+
+## Estrutura do repositório
+
+- Cada projeto tem `analise_corrigida.py` (script que regenera tudo),
+  `resultados/` (métricas e tabelas salvas), `figures/` (gráficos SVG) e
+  `walkthrough.md` (contexto, método, resultado e limites).
+- `data/raw/` — bases brutas dos estudos de caso (algumas fontes ainda
+  precisam ser documentadas; isso está declarado em cada projeto).
+- Notebooks antigos ficam como registro histórico do aprendizado; a fonte
+  canônica de cada projeto é o script corrigido + `resultados/`.
+- As pastas `Junior/`, `Pleno/` e `Senior/` são nomes históricos da
+  organização original e **não** representam meu nível de senioridade.
+
+## Como reproduzir
+
+```bash
+python -m venv .venv
+pip install -r requirements.txt
+python "Senior/Projeto Senior 06/analise_corrigida.py"   # exemplo: aviação
+python -m pytest                                          # testes
 ```
 
 ---
 
-## 📍 Guia de Navegação Estratégica
-Clique nos links abaixo para explorar os projetos por nível de senioridade, complexidade técnica e impacto financeiro gerado.
-
-| Nível | Projeto | Foco Técnico | Metodologia & ROI de Negócio | Documentação |
-| :--- | :--- | :--- | :--- | :--- |
-| **Sênior** | [Financial Fraud Analytics](Senior/Projeto%20Senior%2008%20-%20Fraude%20BigQuery/) | Cloud MPP (BigQuery) & SQL | Otimização de queries distribuídas para redução de custos (OPEX) em Data Lake corporativo. | [Case Study](Senior/Projeto%20Senior%2008%20-%20Fraude%20BigQuery/README.md) |
-| **Sênior** | [BigQuery LTV Prediction](Senior/Projeto%20Senior%2007/) | BQML & SQL Avançado (Cohort/RFV) | Modelagem de regressão linear nativa em Data Warehouse para previsão de receita futura por cohort de clientes. | [Case Study](Senior/Projeto%20Senior%2007/walkthrough.md) |
-| **Sênior** | [Aviation Ops Risk](Senior/Projeto%20Senior%2006/) | Random Forest & SHAP (XAI) | Mitigação de **US$ 1,5M+** em riscos operacionais de malha aérea com IA explicável. | [Case Study](Senior/Projeto%20Senior%2006/walkthrough.md) |
-| **Sênior** | [Hospital Risk Audit](Senior/Projeto%20Senior%2005/) | Isolation Forest (Outliers) | Identificação automatizada de **R$ 2,4M** em anomalias de faturamento de exames e contas médicas. | [Case Study](Senior/Projeto%20Senior%2005/walkthrough.md) |
-| **Pleno** | [Customer Segmentation](Pleno/Projeto%20Pleno%2004/) | K-Means Clustering | Segmentação comportamental RFV para otimização de custos de aquisição e retenção em campanhas de marketing. | [Case Study](Pleno/Projeto%20Pleno%2004/walkthrough.md) |
-| **Pleno** | [Market Basket Analysis](Pleno/Projeto%20Pleno%2003/) | Association Rules & Bundling | Algoritmo Apriori aplicado em transações para otimização de ticket médio através de combos (product bundling). | [Case Study](Pleno/Projeto%20Pleno%2003/walkthrough.md) |
-| **Junior** | [Pricing Intelligence](Junior/Projeto%2002%20Junior/) | Big Data Viz & PCI Index | Cálculo do Price Competitiveness Index (PCI) sobre 370k+ registros diários de preços concorrenciais. | [Case Study](Junior/Projeto%2002%20Junior/walkthrough.md) |
-| **Junior** | [Geomarketing Expansion](Junior/Projeto%2001%20Junior/) | Geospatial Density Analytics | Mapeamento de densidade de infraestrutura de carregamento elétrico no UK para otimização de CAPEX de expansão. | [Case Study](Junior/Projeto%2001%20Junior/walkthrough.md) |
-
-> [!TIP]
-> **Acesso Mestre**: Para uma visão consolidada de toda a jornada técnica, consulte o [walkthrough_mestre.md](walkthrough_mestre.md).
-
----
-
-## 🏗️ Arquitetura de Projetos (Modularidade)
-O projeto segue uma estrutura profissional voltada para escalabilidade e produção:
-- `/data/processed`: Bases limpas e scoradas prontas para consumo.
-- `/src/ml`: Motor de Machine Learning (`model_engine.py`).
-- `/src/reporting`: Módulo de visualizações corporativas (`viz_factory.py`).
-- `/models`: Modelos treinados e persistidos em `.joblib`.
-
----
-
-## 🛠️ Como Executar o Pipeline
-1. Clone o repositório.
-2. Crie um ambiente virtual: `python -m venv .venv`.
-3. Instale as dependências com versões fixadas: `pip install -r requirements.txt`.
-4. Os datasets processados já estão disponíveis em `/data/processed/`.
-
----
-**Lucas Nascimento Oliveira**  
-*Cientista de Dados: gerando inteligência e valor por meio de dados.*
+**Lucas Nascimento Oliveira** — administração, finanças e auditoria
+aplicados a dados. Número bom é número que eu consigo defender.

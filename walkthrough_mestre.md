@@ -1,67 +1,65 @@
-# 🏗️ Manual de Arquitetura & Governança: Projetos de Ciência de Dados
+# Walkthrough mestre — método, decisões e limites do portfólio
 
-Este documento consolida a visão arquitetural, as decisões tecnológicas e a metodologia de governança aplicada ao ecossistema de **Ciência de Dados**. Ele serve como guia de engenharia e referência técnica para produtização de modelos sob uma perspectiva de alto ROI de negócios.
+Este documento consolida como os 8 projetos foram auditados e refeitos na
+reforma de dezembro/2026, e o que cada um realmente sustenta. Ele substitui
+a versão anterior, que afirmava "R$ 7,2M+ de impacto projetado" somando dois
+números sem lastro (aviação e hospital). Esse total foi removido.
 
----
+## O método (o mesmo em todos os projetos)
 
-## 📊 1. Sumário Executivo: Impacto Financeiro Projetado (R$ 7,2M+ em Cenários Simulados)
+1. **Contexto e pergunta antes de código.** Cada projeto começa pelo
+   problema de negócio e pela pergunta em dinheiro/risco.
+2. **Rodar e salvar.** Métrica só vira afirmação com a tabela de resultado
+   salva em `resultados/` ao lado do texto.
+3. **Baseline e comparação.** Modelo novo precisa vencer o modelo simples
+   (regressão logística, média, acaso) para merecer destaque.
+4. **Limite declarado.** Fonte não documentada, base simulada, vazamento,
+   ausência de registro e falta de dado são escritos no projeto, não
+   escondidos.
+5. **Nada de economia inventada.** Sem custo, volume ou grupo de controle,
+   não há ROI — há, no máximo, exposição ou priorização, rotuladas como tal.
 
-Todos os pipelines e modelos desenvolvidos nesta fábrica possuem foco na otimização de métricas financeiras (geração de EBITDA, redução de despesas operacionais - OPEX - ou mitigação de riscos críticos de caixa). O impacto estimado de **R$ 7,2M+** em oportunidades mapeadas refere-se a projeções baseadas em cenários simulados de negócios (estudos de caso) e está distribuído sob duas grandes frentes:
+## O que cada projeto sustenta hoje
 
-```mermaid
-graph TD
-    A["Ecossistema de Dados: Impacto Projetado R$ 7.2M+ (Cenário Simulado)"] --> B["Mitigação Estimada de Riscos Logísticos R$ 4.8M"]
-    A --> C["Blindagem Estimada de Faturamento na Saúde R$ 2.4M"]
-    B --> B1[Previsão de Atrasos com Random Forest]
-    B --> B2[Explicabilidade das Causas via SHAP]
-    C --> C1[Detecção de Glosas/Duplicidades por IA]
-    C --> C2[Auditoria Automatizada via Isolation Forest]
-```
+| Projeto | Conclusão defensável | Limite central |
+|---|---|---|
+| Atraso severo de voo | Pipeline correto e validado; AUC 0,528 em teste | Base simulada sem sinal: não prevê melhor que o acaso |
+| Triagem de auditoria | Fila de 67/1.338 priorizada por anomalia, mediana de valor 4,6× a dos demais | Anomalia ≠ fraude; base é custo de seguro, não fatura hospitalar |
+| Fraude PaySim (SQL) | Queries corrigidas e prontas (incl. padrão valor≈saldo e avaliação de `isFlaggedFraud`) | Base bruta fora do repo: nenhum número reproduzível sem ela |
+| LTV | SQL com janelas separadas; simulação didática mostra o efeito do vazamento (R² 0,83 → 0,17) | Sem BigQuery/TheLook executado; simulação não é resultado de cliente |
+| Segmentação | Escolha de k e estabilidade medidas e salvas | Silhouette ~0,03 e ARI ~0: a base não tem grupos naturais |
+| Cesta de alimentos | Benchmarking de preços em 122 cidades, cesta média US$ 9,56 | Sem transações: não é market basket, não fala de combo nem margem |
+| Pricing de combustível | 371 mil registros, junção corrigida, índice por combustível×semana | Sem custo/volume: monitoramento, não ganho de margem |
+| Rede de postos (UK) | Retrato da oferta: 7.828 postos, top 3 marcas 38,8%, 27 fechados temporários | Sem demanda; EV ausente na fonte não é gap de mercado |
 
-1. **Eficiência Logística (R$ 4,8M/ano de impacto simulado protegido):** Modelo preditivo de classificação baseado em *Random Forest* que detecta a probabilidade de falhas e atrasos críticos na malha de transportes (*Aviation Ops Risk*), permitindo simular a reacomodação preditiva antes que multas e quebras de SLA ocorram (prospecção teórica de economia anual).
-2. **Prevenção de Glosas e Perdas Médicas (R$ 2,4M/ano de impacto simulado recuperado):** Algoritmo não-supervisionado *Isolation Forest* (*Hospital Risk Audit*) aplicado ao faturamento hospitalar, identificando lançamentos duplicados, inconsistências e padrões anômalos de consumo de exames, otimizando o OPEX projetado da auditoria manual.
+## Decisões técnicas e o porquê
 
----
+- **Python local (pandas/scikit-learn) como padrão** dos estudos de caso:
+  reproduzível por qualquer pessoa que clone o repositório, sem custo de
+  nuvem. SQL para BigQuery fica pronto e documentado onde o projeto é de
+  warehouse (fraude e LTV), sem afirmar execução que não aconteceu.
+- **SHAP só sobre o modelo que gera a decisão**, com importância salva em
+  CSV. Explicação de modelo quebrado foi um dos erros corrigidos.
+- **Figuras em SVG** geradas pelos scripts corrigidos, com unidade no eixo.
+  Gráficos antigos com unidade errada (receita padronizada, renda
+  padronizada, mix contando linhas) foram removidos.
+- **Testes** em `tests/` rodam com `python -m pytest` e no CI do GitHub.
+  Eles cobrem o pipeline de site; os projetos têm a própria evidência em
+  `resultados/`.
 
-## 🏗️ 2. Padrão Arquitetural de Projetos (Modularidade)
+## Pendências conhecidas
 
-A arquitetura do projeto foi estruturada para ser parametrizada e modular, visando a escalabilidade do modelo PJ (permitindo reaproveitar até 70% da lógica para novos clientes):
+- Documentar a fonte exata das bases de aviação, segmentação, pricing e
+  geomarketing (hoje declaradas como não documentadas nos projetos).
+- Base PaySim e acesso ao BigQuery para executar fraude e LTV de verdade.
+- Notebooks antigos permanecem como registro histórico; alguns ainda
+  contêm as afirmações antigas e estão marcados nos walkthroughs como
+  não-evidência. A fonte canônica é `analise_corrigida.py` + `resultados/`.
+- Contato público (LinkedIn/e-mail) ainda não incluído no README.
 
-*   **`/data` (Ingestão & Camadas):** Separação estrita entre `raw/` (dados brutos protegidos e imutáveis) e `processed/` (dados higienizados e scorados prontos para visualização).
-*   **`/src` (Core Engine):** Toda a lógica operacional é empacotada em módulos Python reutilizáveis, evitando *spaghetti code* em notebooks.
-*   **`/tests` (Qualidade de Software):** Implementação de testes unitários automatizados para garantir a estabilidade do pipeline em produção.
-*   **`/.github` (CI/CD):** Pipeline de Integração Contínua configurado para rodar a esteira de testes a cada alteração de código.
+## Quem fez
 
----
-
-## ⚡ 3. Stack Tecnológico & Decisões Arquiteturais (O "Porquê")
-
-### A. Processamento Local vs. Nuvem (Cloud MPP)
-*   **Decisão:** Em bases menores (varejo e consumo), o processamento ocorre via **Pandas** local. Para dados volumosos e transações financeiras (*Financial Fraud Analytics*), a computação ocorre de forma distribuída diretamente no **Google BigQuery** usando SQL avançado (CTEs e partições).
-*   **Justificativa:** Redução drástica de latência de rede e eliminação de custos fixos com servidores ligados 24/7 (Serverless Data Warehouse).
-
-### B. Machine Learning Nativo em Data Warehouse (BQML)
-*   **Decisão:** Previsão de Lifetime Value (LTV) estruturada diretamente em **BigQuery ML** utilizando regressão linear.
-*   **Justificativa:** Dispensa a necessidade de exportar terabytes de dados históricos de compras para ambientes locais Python. O pipeline de treinamento e inferência roda inteiramente em nuvem no próprio banco.
-
-### C. Explainable AI (XAI) como Requisito de Negócio
-*   **Decisão:** Substituição da abordagem "Caixa Preta" de algoritmos complexos pela aplicação do **SHAP (SHapley Additive exPlanations)** no modelo de classificação de riscos.
-*   **Justificativa:** Em decisões executivas de alta criticidade (ex: alteração de rotas logísticas), a diretoria precisa de auditoria clara. O SHAP traduz as variáveis em drivers quantitativos explicáveis (ex: impacto relativo da taxa de ocupação da aeronave no atraso geral).
-
----
-
-## 🧪 4. MLOps e Garantia de Qualidade (Q&A)
-
-Para garantir a robustez do código, implementamos um pipeline de **Integração Contínua (CI/CD)**:
-
-1. **Testes Unitários (`pytest`):** Criamos a pasta `/tests/` contendo scripts que validam a consistência dos pipelines operacionais (como o de tráfego do site em [test_pipeline_site.py](file:///c:/Users/luizn/OneDrive/%C3%81rea%20de%20Trabalho/Projetos%20Ciencia%20de%20dados/tests/test_pipeline_site.py)). Ele simula a entrada de dados brutos e valida se a saída processada e as colunas de cenários financeiros foram geradas com sucesso.
-2. **GitHub Actions (`ci.yml`):** A cada `git push` ou `Pull Request` enviado para a branch `main`, uma máquina virtual Linux é provisionada na nuvem do GitHub, instala as dependências listadas no `requirements.txt` e executa a suíte de testes do repositório.
-
----
-
-## 🎨 5. Governança de Data Viz (Visualização Corporativa)
-
-Os painéis desenvolvidos (seja em Streamlit ou Power BI) seguem regras estritas de design corporativo:
-*   **Eliminação de Chart Junk:** Sem grades desnecessárias, efeitos 3D ou excesso de cores.
-*   **Visualização Estruturada em Níveis:** Divisão clara entre dashboards *Operacionais* (Junior), *Táticos* (Pleno) e *Estratégicos* (Sênior) para atender a diferentes personas na corporação.
-*   **Cores de Contraste:** Uso de cores neutras (tons de cinza/azul corporativo) para contexto e a cor primária (neon) apenas no ponto de destaque do insight de negócios.
+Lucas Nascimento Oliveira — mais de 5 anos de administração, finanças e
+auditoria, migrando para dados. Júnior em ciência de dados, sem rótulo
+inflado: o diferencial aqui é entender o negócio, fazer a pergunta certa e
+só afirmar o que a evidência sustenta.

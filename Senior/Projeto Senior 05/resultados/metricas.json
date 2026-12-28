@@ -1,0 +1,46 @@
+{
+  "projeto": "Triagem de auditoria com Isolation Forest (estudo de caso)",
+  "base": "Medical Cost Personal Dataset (Kaggle), custo de seguro de saúde; NÃO são contas hospitalares nem glosas reais",
+  "moeda": "US$ (charges na unidade original da base, sem conversão)",
+  "registros": 1338,
+  "contaminacao_definida": 0.05,
+  "sinalizados": 67,
+  "soma_charges_sinalizados_usd": 2524784.28,
+  "mediana_charges_sinalizados_usd": 40904.2,
+  "mediana_charges_nao_sinalizados_usd": 8825.09,
+  "fumantes_imc_acima_30_entre_sinalizados": 45,
+  "pct_fumantes_imc_acima_30_entre_sinalizados": 0.6716,
+  "shap_top5": [
+    {
+      "feature": "smoker_no",
+      "shap_medio_abs": 0.34407463095250324
+    },
+    {
+      "feature": "charges",
+      "shap_medio_abs": 0.3423019727677715
+    },
+    {
+      "feature": "region_northwest",
+      "shap_medio_abs": 0.27655682921390545
+    },
+    {
+      "feature": "region_southeast",
+      "shap_medio_abs": 0.26360847208406046
+    },
+    {
+      "feature": "region_southwest",
+      "shap_medio_abs": 0.24957569177625838
+    }
+  ],
+  "numeros_removidos": [
+    "'R$ 2,4M de economia/exposição' (era a soma dos sinalizados em US$, sem conversão nem prova de recuperação)",
+    "'85% fumantes com IMC > 30' (recalculado: ver pct acima)",
+    "redução de 12% nas perdas, R$ 450 mil/ano preventiva, R$ 380 mil em glosas, −40% custo do time, 22x probabilidade de erro (sem cálculo)"
+  ],
+  "limitacoes": [
+    "Anomalia estatística não é fraude nem erro comprovado; é prioridade de revisão humana.",
+    "A taxa de 5% é parâmetro escolhido (contamination), não descoberta do modelo.",
+    "Fumante com IMC alto custa mais de verdade: parte das sinalizações é custo alto legítimo.",
+    "Base de seguro de saúde adaptada; operação real usaria itens de fatura, prestador e histórico de glosas."
+  ]
+}

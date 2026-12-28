@@ -1,0 +1,23 @@
+variavel,Grupo A,Grupo B
+age,0.0025,-0.0025
+monthly_income,-0.0184,0.0183
+daily_internet_hours,0.0047,-0.0046
+smartphone_usage_years,-0.032,0.0318
+social_media_hours,-0.0356,0.0353
+online_payment_trust_score,-0.0701,0.0696
+tech_savvy_score,0.8619,-0.8556
+monthly_online_orders,0.0114,-0.0114
+monthly_store_visits,-0.0071,0.007
+avg_online_spend,-0.0446,0.0443
+avg_store_spend,-0.013,0.0129
+discount_sensitivity,-0.0204,0.0202
+return_frequency,-0.0229,0.0228
+avg_delivery_days,0.0332,-0.0329
+delivery_fee_sensitivity,-0.0279,0.0277
+free_return_importance,-0.0005,0.0005
+product_availability_online,-0.0212,0.021
+impulse_buying_score,0.0003,-0.0003
+need_touch_feel_score,0.0135,-0.0134
+brand_loyalty_score,-0.0702,0.0697
+environmental_awareness,-0.0269,0.0267
+time_pressure_level,0.0487,-0.0484

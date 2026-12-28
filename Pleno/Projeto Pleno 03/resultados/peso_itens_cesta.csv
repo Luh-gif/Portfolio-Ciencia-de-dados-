@@ -1,0 +1,15 @@
+item_key,item,item_original,categoria,quantidade_embalagem,unidade,preco_medio_usd,preco_mediano_usd,entra_na_cesta_oficial,peso_medio_pct_na_cesta_4_itens,peso_medio_pct_na_soma_14_itens
+Beef_1kg,Carne bovina (1 kg),Beef Round (1 kg),Meat,1.0,kg,17.053,15.975,False,,26.73
+Cheese_1kg,Queijo local (1 kg),Local Cheese (1 kg),Dairy,1.0,kg,11.551,10.845,False,,19.36
+Chicken_1kg,Frango (1 kg),Chicken Fillets (1 kg),Meat,1.0,kg,8.378,7.925,False,,13.38
+Tomatoes_1kg,Tomate (1 kg),Tomatoes (1 kg),Vegetables,1.0,kg,3.641,3.06,False,,5.4
+Eggs_12,Ovos (12),"Eggs (Regular, 12)",Dairy & Eggs,12.0,pieces,3.14,2.945,True,33.66,5.07
+Rice_1kg,Arroz branco (1 kg),White Rice (1 kg),Grains,1.0,kg,3.087,2.48,True,30.85,4.67
+Apples_1kg,Maçã (1 kg),Apples (1 kg),Fruits,1.0,kg,2.912,2.765,False,,4.92
+Oranges_1kg,Laranja (1 kg),Oranges (1 kg),Fruits,1.0,kg,2.427,2.17,False,,3.94
+Bananas_1kg,Banana (1 kg),Bananas (1 kg),Fruits,1.0,kg,2.108,1.91,False,,3.38
+Onions_1kg,Cebola (1 kg),Onions (1 kg),Vegetables,1.0,kg,2.013,1.65,False,,2.97
+Bread_500g,Pão branco (500 g),Fresh White Bread (500g),Bakery,500.0,grams,1.796,1.65,True,18.18,2.78
+Potatoes_1kg,Batata (1 kg),Potatoes (1 kg),Vegetables,1.0,kg,1.618,1.43,False,,2.52
+Milk_1L,Leite (1 L),Milk (1 Liter),Dairy,1.0,liter,1.54,1.46,True,17.31,2.58
+Lettuce_1hd,Alface (1 pé),Lettuce (1 Head),Vegetables,1.0,head,1.444,1.39,False,,2.3

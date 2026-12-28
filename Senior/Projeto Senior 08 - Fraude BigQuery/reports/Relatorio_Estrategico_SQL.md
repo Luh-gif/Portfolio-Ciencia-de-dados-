@@ -1,77 +1,79 @@
-# Relatório Estratégico: Análise de Fraude PaySim (SQL Sênior)
+# Relatório técnico SQL — Diagnóstico de fraude PaySim (versão corrigida)
 
-**Responsável:** Consultoria de Dados  (Lucas - Cientista de Dados )
+Responsável: Lucas — júnior em dados, 5+ anos de
+administração/finanças/auditoria.
+Contexto e limites: [`../walkthrough.md`](../walkthrough.md) ·
+Executivo: [`Executive_Financial_Analysis_PaySim.md`](Executive_Financial_Analysis_PaySim.md)
 
+## Escopo e estado
 
-## 1. Resumo Executivo
-Esta análise foi conduzida sobre o dataset público sintético PaySim, utilizado para simular comportamento transacional e padrões de fraude em ambiente de mobile money. Os valores apresentados refletem a escala do dataset simulado e servem como demonstração de metodologia analítica. Para o contexto completo de negócios e impacto executivo, consulte o [Relatório Executivo Financeiro](Executive_Financial_Analysis_PaySim.md).
+Diagnóstico descritivo em SQL sobre base sintética (PaySim). Não é
+detector em tempo real e **não há resultado numérico reproduzível neste
+repositório**: base bruta ausente, nenhum CSV de resultado, notebook
+BigQuery sem outputs. Os gráficos PNG antigos em `images/` foram gerados
+localmente com DuckDB (`generate_charts.py`), sem tabela de resultado, e
+não são usados como evidência. Afirmações anteriores sem lastro — perda
+em "R$ bilhões", "85% de probabilidade quando valor = saldo", "−40% de
+perdas", window functions que não existiam — foram removidas; a lista
+está em `../resultados/metricas.json`.
 
-Esta análise foca na identificação de padrões de fraude e impacto financeiro utilizando consultas SQL avançadas. Processamos uma base de **6.3 milhões de transações**, onde identificamos que a fraude está severamente concentrada em tipos específicos de operação, custando milhões em perdas diretas que poderiam ser mitigadas com regras de bloqueio baseadas em dados.
+## Consultas (BigQuery e DuckDB, mesma lógica)
 
-## 2. Principais Insights (Impacto Financeiro)
+Arquivos: `../src/BigQuery_Analysis.sql`, `../src/queries_duckdb.sql`,
+`../src/queries.py`. Pilares:
 
-### A. Concentração Crítica de Fraude
-A fraude não ocorre de forma uniforme. Identificamos que **100% das fraudes** ocorrem em apenas dois tipos de transação: `TRANSFER` e `CASH_OUT`.
-*   **Impacto:** Perda total de aproximadamente **R$ 12 Bilhões** (valor simulado na base).
-*   **Risco:** Transações do tipo `TRANSFER` têm uma taxa de fraude significativamente maior que a média da base.
-![Fraude por Canais](images/fraude_canais.png)
-![Market Share por Canal](images/market_share.png)
+1. Fluxo por dia simulado e direção.
+2. Origens de maior volume (concentração, não risco por si só).
+3. Share de volume/transações por tipo — window function `SUM() OVER ()`.
+4. Volume por hora do dia simulado.
+5. Fraude rotulada por tipo, todos os tipos na tabela (zero inclusive):
+   quantidade, valor na unidade da simulação, taxa e share das fraudes.
+6. **Padrão valor/saldo** — faixas de `amount / oldbalanceOrg` por tipo
+   com taxa de fraude na faixa (precisão da regra hipotética), share das
+   fraudes capturadas (recall) e falsos positivos se bloquear. Era a
+   query que faltava para a hipótese "esvaziar a conta".
+7. **Avaliação de `isFlaggedFraud`** — TP/FP/FN/TN, precisão, recall, F1,
+   especificidade e share do valor sinalizado, geral e por tipo. Sem
+   isso não dá para saber se a trava atual presta.
+8. **Velocidade por origem** — window `RANGE BETWEEN 24 PRECEDING AND
+   CURRENT ROW`; taxa de fraude conforme transações da origem em 24h.
+9. Destinos recorrentes de fraude rotulada com `RANK()` — candidatos a
+   revisão, não contas mula comprovadas.
 
-### B. O Padrão do "Esvaziamento de Conta"
-Consultas de saldo (`oldbalanceOrg` vs `newbalanceOrig`) mostram que a maioria das fraudes envolve o esvaziamento total da conta de origem.
-*   **Insight:** Transações onde o `amount` é exatamente igual ao `oldbalanceOrg` têm **85% de probabilidade** de serem fraudulentas em operações de `TRANSFER`.
+Exemplo (pilar 6, trecho BigQuery; completo no arquivo SQL):
 
-### C. Fluxo de Caixa e Sazonalidade
-A operação apresenta alto volume de circulação com um stress-test natural diário.
-*   **Pico de Uso:** Existe um pico severo às **18:00h**, momento crítico para manter os servidores de aprovação disponíveis.
-![Fluxo Financeiro Diário](images/fluxo_diario.png)
-![Pico de Sazonalidade](images/sazonalidade.png)
-
-## 3. Consultas SQL de Alto Impacto (Destaques Técnicos)
-
-Para provar domínio em SQL Sênior, utilize estas queries que cobrem: Agregações, CTEs, Window Functions e Lógica de Negócio.
-
-### Query 1: Diagnóstico de Perdas por Tipo
 ```sql
-SELECT 
-    type,
-    COUNT(*) AS volume_transacoes,
-    SUM(CASE WHEN isFraud = 1 THEN 1 ELSE 0 END) AS total_fraudes,
-    ROUND(SUM(CASE WHEN isFraud = 1 THEN amount ELSE 0 END), 2) AS perda_financeira,
-    ROUND(AVG(isFraud) * 100, 4) AS taxa_conversao_fraude
-FROM `projeto.dataset.transactions`
-GROUP BY type
-ORDER BY perda_financeira DESC;
-```
-
-### Query 2: Identificação de Contas "Mulas" (Destinatários Recorrentes)
-```sql
-WITH DestinatariosRisco AS (
-    SELECT 
-        nameDest,
-        COUNT(*) AS transacoes_recebidas,
-        SUM(isFraud) AS fraudes_confirmadas,
-        SUM(amount) AS volume_total
-    FROM `projeto.dataset.transactions`
-    GROUP BY nameDest
-    HAVING SUM(isFraud) > 0
+WITH faixas AS (
+  SELECT type, amount, isFraud,
+    CASE
+      WHEN oldbalanceOrg <= 0 THEN 'saldo_origem_zero_ou_negativo'
+      WHEN amount / oldbalanceOrg >= 0.99 THEN 'valor_>=99%_do_saldo'
+      WHEN amount / oldbalanceOrg >= 0.95 THEN 'valor_95-99%_do_saldo'
+      WHEN amount / oldbalanceOrg >= 0.50 THEN 'valor_50-95%_do_saldo'
+      ELSE 'valor_<50%_do_saldo'
+    END AS faixa_valor_sobre_saldo
+  FROM `seu_projeto.seu_dataset.vw_transactions_enriched`
 )
-SELECT * FROM DestinatariosRisco 
-ORDER BY transacoes_recebidas DESC 
-LIMIT 10;
+SELECT type, faixa_valor_sobre_saldo, COUNT(*) AS qtd_transacoes,
+       SUM(isFraud) AS qtd_fraudes_rotuladas,
+       COUNT(*) - SUM(isFraud) AS falsos_positivos_se_bloquear,
+       ROUND(100.0 * AVG(isFraud), 4) AS taxa_fraude_na_faixa_pct
+FROM faixas
+GROUP BY type, faixa_valor_sobre_saldo;
 ```
 
-## 4. Recomendações Acionáveis (ROI)
+## Validação executada
 
-1.  **Bloqueio Preditivo em Tempo Real:** Implementar uma regra SQL/Engine de decisão que sinalize para revisão manual qualquer `TRANSFER` onde o valor da transação seja > 95% do saldo da conta de origem.
-    *   **ROI Projetado:** Redução de até **40% nas perdas por fraude (cenário simulado)** no primeiro mês.
-2.  **Monitoramento de Contas Destino:** Criar uma "Blacklist" dinâmica de `nameDest` que receberam transações fraudulentas confirmadas, bloqueando novos recebimentos nestas contas.
-    *   **Impacto:** Proteção de receita ao interromper o fluxo de saída do capital fraudado.
+`../analise_corrigida.py` executou as 10 consultas DuckDB sobre fixture
+sintética de 12 linhas (só sintaxe/lógica; matriz de `isFlaggedFraud`
+conferida à mão: TP=1, FP=1, FN=3, TN=7) e o caminho `--csv` com CSV de
+teste. Nenhum número disso é resultado do PaySim. Status salvo em
+`../resultados/metricas.json`.
 
-## 5. Próximos Passos
-1.  **Upload para BigQuery:** As 5 partes do arquivo geradas na pasta `/data/raw/` estão prontas para ingestão via GCS (Google Cloud Storage).
-2.  **Criação de Views:** Transformar as queries acima em Views para alimentar um Dashboard de Monitoramento de Fraude.
-3.  **Refinamento de Alertas:** Utilizar `isFlaggedFraud` para medir a eficiência atual do sistema e ajustar os limiares de detecção.
+## Como gerar resultado de verdade
 
----
-*Lucas - Cientista de Dados *
+Rodar com a base (`--csv paysim.csv` local ou SQL no BigQuery
+substituindo `seu_projeto.seu_dataset`), salvar as tabelas de cada pilar
+e só então afirmar concentração, pico, taxa do padrão ou desempenho da
+trava — sempre na unidade da simulação, sem converter para reais e sem
+prometer redução percentual sem premissas de falso positivo e atrito.

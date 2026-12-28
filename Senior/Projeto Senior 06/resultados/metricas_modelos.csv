@@ -1,0 +1,5 @@
+modelo,n_treino,n_teste,acuracia,precisao,recall,f1,roc_auc,matriz_confusao,conjunto_features
+Random Forest,640,160,0.525,0.5185,0.5316,0.525,0.5283,"{'tn': 42, 'fp': 39, 'fn': 37, 'tp': 42}",planejamento (antes do voo)
+Regressão Logística (baseline),640,160,0.525,0.5185,0.5316,0.525,0.5434,"{'tn': 42, 'fp': 39, 'fn': 37, 'tp': 42}",planejamento (antes do voo)
+Random Forest,640,160,0.475,0.4638,0.4051,0.4324,0.4621,"{'tn': 44, 'fp': 37, 'fn': 47, 'tp': 32}",com variáveis tardias (perto da partida)
+Regressão Logística (baseline),640,160,0.5,0.4935,0.481,0.4872,0.5284,"{'tn': 42, 'fp': 39, 'fn': 41, 'tp': 38}",com variáveis tardias (perto da partida)

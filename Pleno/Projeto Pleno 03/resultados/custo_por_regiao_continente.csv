@@ -1,0 +1,19 @@
+nivel,grupo,cesta_media_usd,cesta_mediana_usd,cesta_min_usd,cesta_max_usd,cidades
+continente,Africa,6.665,5.02,3.04,12.56,11
+continente,Asia,8.1,7.49,2.84,19.44,43
+continente,Europe,10.131,10.035,5.39,18.34,41
+continente,North America,14.859,15.24,7.37,20.61,12
+continente,Oceania,12.975,12.89,11.8,14.26,6
+continente,South America,8.174,7.485,6.43,11.03,9
+região,Central Asia,5.393,5.39,5.2,5.56,2
+região,East Asia,13.734,12.46,9.94,19.44,9
+região,Eastern Europe,8.212,8.425,5.39,10.12,15
+região,Latin America,8.403,8.18,6.43,11.03,12
+região,MENA,8.212,8.405,3.54,15.57,16
+região,North Africa,4.14,4.33,3.04,5.12,3
+região,North America,16.782,16.125,13.55,20.61,9
+região,Oceania,12.975,12.89,11.8,14.26,6
+região,South Asia,3.65,3.42,2.84,6.62,10
+região,Southeast Asia,7.038,6.91,5.23,11.93,9
+região,Sub-Saharan Africa,7.998,7.45,4.3,12.56,7
+região,Western Europe,11.656,11.29,8.34,18.34,24

@@ -1,0 +1,19 @@
+variavel,valor,grupo,pct_dentro_do_grupo
+gender,Female,Grupo A,33.65
+gender,Male,Grupo A,33.09
+gender,Other,Grupo A,33.26
+gender,Female,Grupo B,33.04
+gender,Male,Grupo B,34.19
+gender,Other,Grupo B,32.77
+city_tier,Tier 1,Grupo A,33.21
+city_tier,Tier 2,Grupo A,33.41
+city_tier,Tier 3,Grupo A,33.38
+city_tier,Tier 1,Grupo B,34.34
+city_tier,Tier 2,Grupo B,32.04
+city_tier,Tier 3,Grupo B,33.62
+shopping_preference,Hybrid,Grupo A,3.28
+shopping_preference,Online,Grupo A,13.05
+shopping_preference,Store,Grupo A,83.67
+shopping_preference,Hybrid,Grupo B,2.98
+shopping_preference,Online,Grupo B,6.92
+shopping_preference,Store,Grupo B,90.1

@@ -1,0 +1,80 @@
+{
+  "fonte": "data/raw/stations.csv (origem não documentada no repositório)",
+  "total_postos": 7828,
+  "marcas": {
+    "nomes_distintos_antes_da_normalizacao": 1362,
+    "nomes_distintos_depois_da_normalizacao": 1352,
+    "postos_sem_marca_registrada": 53,
+    "criterio": "ignora caixa/espaços/pontuação; nomes compostos diferentes não são fundidos",
+    "top3": [
+      {
+        "marca": "Esso",
+        "postos": 1365,
+        "participacao_pct": 17.44
+      },
+      {
+        "marca": "BP",
+        "postos": 885,
+        "participacao_pct": 11.31
+      },
+      {
+        "marca": "Shell",
+        "postos": 790,
+        "participacao_pct": 10.09
+      }
+    ],
+    "top3_postos": 3040,
+    "top3_participacao_pct": 38.83
+  },
+  "amenidades_pct_dos_postos": {
+    "adblue_packaged": 93.32,
+    "water_filling": 55.84,
+    "customer_toilets": 52.58,
+    "car_wash": 45.52,
+    "adblue_pumps": 13.34,
+    "lpg_pumps": 3.41
+  },
+  "carregamento_eletrico": {
+    "postos_com_registro": 0,
+    "itens_ev_no_vocabulario_da_fonte": [],
+    "interpretacao": "campo ausente na fonte; não é medida de gap de mercado"
+  },
+  "combustiveis_ofertados_pct_dos_postos": {
+    "B7_STANDARD": 97.97,
+    "E10": 97.87,
+    "E5": 79.84,
+    "B7_PREMIUM": 53.09,
+    "HVO": 1.26,
+    "B10": 1.07
+  },
+  "horario_24h": {
+    "todos_os_dias_usuais_postos": 3742,
+    "todos_os_dias_usuais_pct": 47.8,
+    "algum_dia_postos": 4130,
+    "algum_dia_pct": 52.76
+  },
+  "fechados": {
+    "temporarios": 27,
+    "permanentes": 0
+  },
+  "perfil": {
+    "rodovia_motorway_postos": 219,
+    "rodovia_motorway_pct": 2.8,
+    "supermercado_postos": 687,
+    "supermercado_pct": 8.78
+  },
+  "geografia": {
+    "postos_com_condado_registrado": 3773,
+    "postos_sem_condado_registrado": 4055,
+    "postos_com_cidade_registrada": 7698,
+    "postos_sem_cidade_registrada": 130,
+    "condado_top1": {
+      "condado": "WEST MIDLANDS",
+      "postos": 146
+    },
+    "cidade_top1": {
+      "cidade": "LONDON",
+      "postos": 156
+    }
+  }
+}

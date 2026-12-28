@@ -1,0 +1,115 @@
+{
+  "fonte": "data/raw/price_history.csv + data/raw/stations.csv (origem não documentada no repositório)",
+  "registros_brutos": 371010,
+  "periodo_inicio_utc": "2026-02-07 21:40:01.511000+00:00",
+  "periodo_fim_utc": "2026-04-07 23:28:13.076000+00:00",
+  "dias_no_periodo": 60,
+  "postos_com_preco": 7617,
+  "postos_no_cadastro": 7828,
+  "postos_com_preco_e_cadastro_overlap": 7595,
+  "postos_com_preco_sem_cadastro": 22,
+  "postos_cadastro_sem_preco": 233,
+  "limpeza": {
+    "faixa_plausivel_pence": [
+      80,
+      250
+    ],
+    "registros_removidos_fora_da_faixa": 920,
+    "registros_apos_limpeza": 370090,
+    "removidos_por_combustivel": {
+      "B10": 52,
+      "B7_PREMIUM": 106,
+      "B7_STANDARD": 210,
+      "E10": 285,
+      "E5": 238,
+      "HVO": 29
+    }
+  },
+  "pci": "z-score do preço dentro de combustível x semana ISO; agregações por marca/condado usam 1 observação por posto x combustível",
+  "min_postos_por_grupo": 30,
+  "postos_juntados_marca_ou_condado": 7582,
+  "condado_ausente_no_cadastro": 4055,
+  "marca_ausente_no_cadastro": 53,
+  "por_combustivel": {
+    "B7_STANDARD": {
+      "registros": 132274,
+      "postos": 7504,
+      "preco_medio_pence": 165.15,
+      "preco_mediano_pence": 165.9
+    },
+    "E10": {
+      "registros": 110944,
+      "postos": 7457,
+      "preco_medio_pence": 144.17,
+      "preco_mediano_pence": 143.9
+    },
+    "E5": {
+      "registros": 69411,
+      "postos": 6050,
+      "preco_medio_pence": 160.63,
+      "preco_mediano_pence": 159.9
+    },
+    "B7_PREMIUM": {
+      "registros": 56471,
+      "postos": 4084,
+      "preco_medio_pence": 184.48,
+      "preco_mediano_pence": 185.9
+    },
+    "HVO": {
+      "registros": 571,
+      "postos": 87,
+      "preco_medio_pence": 187.2,
+      "preco_mediano_pence": 191.9
+    },
+    "B10": {
+      "registros": 419,
+      "postos": 73,
+      "preco_medio_pence": 165.42,
+      "preco_mediano_pence": 165.0
+    }
+  },
+  "dispersao_entre_postos": {
+    "B10": {
+      "postos": 73,
+      "iqr_preco_medio_posto_pence": 24.91,
+      "p10_pence": 129.96,
+      "mediana_pence": 161.32,
+      "p90_pence": 183.1
+    },
+    "B7_PREMIUM": {
+      "postos": 4084,
+      "iqr_preco_medio_posto_pence": 10.87,
+      "p10_pence": 173.39,
+      "mediana_pence": 184.67,
+      "p90_pence": 196.7
+    },
+    "B7_STANDARD": {
+      "postos": 7504,
+      "iqr_preco_medio_posto_pence": 7.32,
+      "p10_pence": 157.82,
+      "mediana_pence": 164.68,
+      "p90_pence": 177.68
+    },
+    "E10": {
+      "postos": 7457,
+      "iqr_preco_medio_posto_pence": 5.91,
+      "p10_pence": 138.5,
+      "mediana_pence": 143.83,
+      "p90_pence": 151.61
+    },
+    "E5": {
+      "postos": 6050,
+      "iqr_preco_medio_posto_pence": 12.77,
+      "p10_pence": 149.12,
+      "mediana_pence": 161.72,
+      "p90_pence": 172.47
+    },
+    "HVO": {
+      "postos": 87,
+      "iqr_preco_medio_posto_pence": 18.64,
+      "p10_pence": 151.3,
+      "mediana_pence": 189.9,
+      "p90_pence": 200.4
+    }
+  }
+}

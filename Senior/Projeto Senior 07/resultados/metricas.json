@@ -1,0 +1,57 @@
+{
+  "aviso": "SIMULAÇÃO DIDÁTICA com dados sintéticos gerados neste script (seed 42). NÃO são resultados do TheLook, de clientes reais, nem de churn.",
+  "projeto": "LTV com janelas separadas (observação 90d -> alvo 180d)",
+  "posicionamento": "Lucas: júnior em dados, 5+ anos de administração/finanças/auditoria.",
+  "dados": {
+    "origem": "sintéticos, gerados em analise_corrigida.py",
+    "seed": 42,
+    "n_clientes": 6000,
+    "n_treino_cohorts_0_a_7": 4013,
+    "n_teste_cohorts_8_a_11": 1987,
+    "receita_futura_media": 174.47,
+    "share_clientes_receita_futura_zero_pct": 46.05,
+    "unidade": "unidade monetária sintética (sem moeda real)"
+  },
+  "modelos": {
+    "com_vazamento": {
+      "desenho": "prevê receita do período inteiro com pedidos e ticket médio do mesmo período (desenho antigo)",
+      "mae": 104.75,
+      "rmse": 182.16,
+      "r2": 0.8333
+    },
+    "correto_janelas_separadas": {
+      "desenho": "primeiros 90 dias -> receita dos 180 dias seguintes",
+      "mae": 175.74,
+      "rmse": 314.44,
+      "r2": 0.1715,
+      "captura_receita_futura_top10pct_previsto_pct": 28.48,
+      "captura_esperada_aleatoria_pct": 10.0
+    },
+    "baseline_media_treino": {
+      "mae": 202.61,
+      "rmse": 345.79,
+      "r2": -0.0019
+    }
+  },
+  "leitura": "O R² alto do modelo com vazamento é ilusão: pedidos × ticket reconstrói a própria receita. O modelo correto tem R² bem menor, mas ordena clientes melhor que o acaso (top 10% previsto concentra fatia desproporcional da receita futura) e é o único que pode orientar decisão. MAE dos dois modelos não é diretamente comparável porque os alvos diferem (período inteiro vs 180 dias futuros).",
+  "numeros_removidos_dos_relatorios_antigos": [
+    "5% dos clientes = 40% da receita dos próximos 12 meses (sem cálculo; o modelo antigo nem previa futuro)",
+    "LTV 15% maior em busca orgânica vs +81% implícito no dashboard mockado (5800 vs 3200): números brigando, nenhum com lastro",
+    "Economia de R$ 45 mil/mês de CAC e +12% de receita (cenários sem premissas)",
+    "Alocação 20% mais eficiente (sem conta)",
+    "Categorias no primeiro mês como principal preditor (sem importância de variáveis salva; query nem isolava 1º mês)",
+    "Churn/propensão de evasão e drivers de churn do dashboard (nenhum modelo ou definição de churn existia)",
+    "Forecast de 90 dias do dashboard (passeio aleatório, não modelo)"
+  ],
+  "o_que_falta_para_resultado_real": "Rodar Queries_SQL_Senior.md no BigQuery sobre o TheLook, salvar ML.EVALUATE do teste temporal e a tabela de decis; só então afirmar qualquer número de LTV/CAC.",
+  "arquivos": {
+    "tabelas_csv": [
+      "comparacao_modelos.csv",
+      "decis_modelo_correto.csv"
+    ],
+    "figuras_svg": [
+      "r2_vazamento_vs_correto.svg",
+      "decis_modelo_correto.svg"
+    ]
+  }
+}

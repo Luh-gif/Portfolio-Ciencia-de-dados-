@@ -1,0 +1,4 @@
+modelo,alvo,variaveis,mae,rmse,r2
+com_vazamento_periodo_inteiro,receita do período inteiro,pedidos e ticket do mesmo período do alvo,104.75,182.16,0.8333
+correto_janelas_separadas,receita dos 180 dias seguintes,só primeiros 90 dias + perfil,175.74,314.44,0.1715
+baseline_media_treino,receita dos 180 dias seguintes,nenhuma,202.61,345.79,-0.0019

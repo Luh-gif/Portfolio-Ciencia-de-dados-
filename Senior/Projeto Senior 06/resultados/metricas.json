@@ -1,0 +1,164 @@
+{
+  "projeto": "Previsão de atraso severo de voo (estudo de caso)",
+  "base": "data/raw/pia_2026_advanced.csv — base SIMULADA de 800 voos de 2026; fonte exata não documentada no repositório",
+  "voos": 800,
+  "severos": 397,
+  "taxa_severo": 0.4963,
+  "definicao_severo": "Delay_Category == 'Severe' (122–240 min nesta base)",
+  "receita_total_usd": 92119567,
+  "receita_voos_severos_usd": 46462774,
+  "modelos": [
+    {
+      "modelo": "Random Forest",
+      "features": [
+        "Month",
+        "Day_of_Week",
+        "Departure_City",
+        "Arrival_City",
+        "Route_Type",
+        "Aircraft_Type",
+        "Flight_Duration_Minutes",
+        "Seat_Capacity",
+        "Ticket_Price_USD"
+      ],
+      "n_treino": 640,
+      "n_teste": 160,
+      "acuracia": 0.525,
+      "precisao": 0.5185,
+      "recall": 0.5316,
+      "f1": 0.525,
+      "roc_auc": 0.5283,
+      "matriz_confusao": {
+        "tn": 42,
+        "fp": 39,
+        "fn": 37,
+        "tp": 42
+      },
+      "conjunto_features": "planejamento (antes do voo)"
+    },
+    {
+      "modelo": "Regressão Logística (baseline)",
+      "features": [
+        "Month",
+        "Day_of_Week",
+        "Departure_City",
+        "Arrival_City",
+        "Route_Type",
+        "Aircraft_Type",
+        "Flight_Duration_Minutes",
+        "Seat_Capacity",
+        "Ticket_Price_USD"
+      ],
+      "n_treino": 640,
+      "n_teste": 160,
+      "acuracia": 0.525,
+      "precisao": 0.5185,
+      "recall": 0.5316,
+      "f1": 0.525,
+      "roc_auc": 0.5434,
+      "matriz_confusao": {
+        "tn": 42,
+        "fp": 39,
+        "fn": 37,
+        "tp": 42
+      },
+      "conjunto_features": "planejamento (antes do voo)"
+    },
+    {
+      "modelo": "Random Forest",
+      "features": [
+        "Month",
+        "Day_of_Week",
+        "Departure_City",
+        "Arrival_City",
+        "Route_Type",
+        "Aircraft_Type",
+        "Flight_Duration_Minutes",
+        "Seat_Capacity",
+        "Ticket_Price_USD",
+        "Passengers",
+        "Load_Factor_%",
+        "Weather_Condition"
+      ],
+      "n_treino": 640,
+      "n_teste": 160,
+      "acuracia": 0.475,
+      "precisao": 0.4638,
+      "recall": 0.4051,
+      "f1": 0.4324,
+      "roc_auc": 0.4621,
+      "matriz_confusao": {
+        "tn": 44,
+        "fp": 37,
+        "fn": 47,
+        "tp": 32
+      },
+      "conjunto_features": "com variáveis tardias (perto da partida)"
+    },
+    {
+      "modelo": "Regressão Logística (baseline)",
+      "features": [
+        "Month",
+        "Day_of_Week",
+        "Departure_City",
+        "Arrival_City",
+        "Route_Type",
+        "Aircraft_Type",
+        "Flight_Duration_Minutes",
+        "Seat_Capacity",
+        "Ticket_Price_USD",
+        "Passengers",
+        "Load_Factor_%",
+        "Weather_Condition"
+      ],
+      "n_treino": 640,
+      "n_teste": 160,
+      "acuracia": 0.5,
+      "precisao": 0.4935,
+      "recall": 0.481,
+      "f1": 0.4872,
+      "roc_auc": 0.5284,
+      "matriz_confusao": {
+        "tn": 42,
+        "fp": 39,
+        "fn": 41,
+        "tp": 38
+      },
+      "conjunto_features": "com variáveis tardias (perto da partida)"
+    }
+  ],
+  "shap_top5": [
+    {
+      "feature": "num__Flight_Duration_Minutes",
+      "shap_medio_abs": 0.027896079005688336
+    },
+    {
+      "feature": "num__Ticket_Price_USD",
+      "shap_medio_abs": 0.021450095978201144
+    },
+    {
+      "feature": "cat__Arrival_City_Lahore",
+      "shap_medio_abs": 0.012669644909148561
+    },
+    {
+      "feature": "cat__Arrival_City_Kuala Lumpur",
+      "shap_medio_abs": 0.012319283823135237
+    },
+    {
+      "feature": "num__Seat_Capacity",
+      "shap_medio_abs": 0.010920120591921394
+    }
+  ],
+  "numeros_removidos": [
+    "82% de atrasos identificados antes do check-in (sem métrica salva)",
+    "R$ 4,8M/US$ 960k e US$ 1,5M+ de receita protegida (brigavam entre si, sem conta)",
+    "redução de 15% em reacomodação/multas (sem cálculo)",
+    "Boeing 737 com 40% mais propensão (taxas por aeronave são parecidas; ver severo_por_aeronave.csv)",
+    "+12% disponibilidade de frota e −20 pontos de NPS (sem cálculo)"
+  ],
+  "limitacoes": [
+    "Base simulada: quase metade dos voos com atraso severo não representa uma malha real.",
+    "Passageiros, lotação e clima observado só são conhecidos perto da partida; por isso há um modelo só com features de planejamento.",
+    "Nenhuma economia foi medida; receita de voos severos é exposição na simulação, não perda nem economia."
+  ]
+}

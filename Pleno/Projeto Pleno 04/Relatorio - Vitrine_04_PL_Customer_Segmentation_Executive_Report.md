@@ -1,69 +1,48 @@
-# Relatório Executivo: Segmentação Estratégica e Inteligência de Personas (B2C)
+# Relatório corrigido: Segmentação de clientes (K-Means) — resultado e limites
 
-**Responsável:** Consultoria de Dados  (Lucas - Cientista de Dados )
+**Responsável:** Lucas — analista júnior em dados, 5+ anos de administração/finanças/auditoria
+**Projeto:** Segmentação de clientes sobre `data/raw/consumer_shopping_trends.csv`
+**Detalhes, método e reprodução:** ver [`walkthrough.md`](walkthrough.md) e
+[`analise_corrigida.py`](analise_corrigida.py); números em [`resultados/`](resultados/).
 
-**Projeto:** Vitrine 04 - Fábrica de Ciência de Dados (Nível Pleno)  
-**Status:** Finalizado para Apresentação  
+> **Nota de correção:** a versão anterior deste relatório afirmava personas nomeadas,
+> "18% da base gera 42% do faturamento", recuperação de R$ 1,2M/ano, −15% de custos
+> logísticos, +25% de ticket e economia de R$ 85 mil/mês. Nenhum desses números tinha
+> conta salva e todos foram removidos. Este relatório só afirma o que o script
+> reproduzível calculou.
 
----
+## Resumo
 
-## 1. Resumo Executivo
+Rodei K-Means sobre as 22 variáveis numéricas de 11.789 registros, escolhendo o número
+de grupos por critério declarado (maior silhouette entre k=2..8, com cotovelo ao lado)
+e testando estabilidade entre sementes. **A base não apresenta estrutura natural de
+grupos**: o melhor silhouette é 0,035 (k=2; perto de zero = grupos sobrepostos), a
+inércia cai sem cotovelo, e mudar a semente produz grupos sem relação com os anteriores
+(ARI ≈ 0,001). As variáveis praticamente não se correlacionam entre si (correlação
+média absoluta 0,006; máxima 0,025), e fonte/moeda da base não estão documentadas.
+Portanto, **não há personas validadas neste projeto** e nenhuma ação de CRM deve ser
+desenhada sobre estes grupos.
 
-Esta análise foi conduzida sobre dados públicos agregados e simulados de comportamento de compras online (Customer Shopping Trends), adaptados para demonstrar metodologias de clusterização e segmentação de clientes (K-Means). As projeções de faturamento, recuperação de receita e redução de custos refletem estimativas e cenários hipotéticos de estudo de caso para validação de conceitos de negócio.
+## Números com evidência
 
-Neste case, aplicamos algoritmos de **Aprendizado Não Supervisionado (K-Means)** para segmentar uma base de mais de 11.000 consumidores ativos. Sair de uma média populacional para perfis comportamentais específicos permitiu identificar grupos de alto LTV (Lifetime Value) e grupos em risco de churn que estavam invisíveis para a gestão tradicional. Esta abordagem é a base para qualquer estratégia de CRM Personalizado de alto impacto.
+- 11.789 registros; 0 faltantes; 0 duplicados; 86,9% declaram preferir loja física,
+  10,0% online, 3,1% híbrido.
+- Escolha de k: silhouette de 0,027 a 0,035 para k=2..8 (máximo em k=2); em k=4, os
+  grupos teriam ~25% cada — não existe grupo de 18%.
+- Grupos do critério (k=2, nomes neutros): Grupo A com 5.878 registros (49,9%) e
+  Grupo B com 5.911 (50,1%), separados praticamente só por familiaridade com
+  tecnologia (mediana 8 contra 3); idade, renda e comportamento são quase iguais.
+- Participação aproximada no gasto online (`avg_online_spend × monthly_online_orders`,
+  aproximação declarada, não faturamento): Grupo A 49,0%, Grupo B 51,0% —
+  proporcional ao tamanho, sem concentração.
+- Não é RFV: não há recência nem transações na base.
 
-**Cifras de Impacto:**
-*   **Acurácia da Persona:** 4 Grupos distintos com separação clara (Silhouette e PCA).
-*   **Concentração de Receita:** Identificamos que o **Cluster 'Core Lovers' (18% da base)** é responsável por **42% do faturamento online** (estudo de caso).
-*   **Oportunidade de Retenção:** Detecção de um grupo 'At Risk' com alta sensibilidade a desconto, representando um potencial estimado de recuperação de **R$ 1,2M/ano** (cenário simulado).
+![Escolha de k: cotovelo e silhouette](figures/escolha_k.svg)
+![Tamanho dos grupos e participação no gasto aproximado](figures/tamanhos_e_gasto_aproximado.svg)
 
-![Distribuição de Clusters (Personas)](figures/cluster_distribution.png)
-![Poder de Compra (Renda) por Cluster](figures/income_by_cluster.png)
+## Decisão recomendada
 
----
-
-## 2. Personas Identificadas (Drivers de Negócio)
-
-### A. Cluster 01: Core Lovers (A Joia da Coroa)
-Clientes com altíssima confiança em pagamentos online e lealdade de marca superior. Compram com frequência mas exigem exclusividade.
-*   **Ação:** Implementar convites para pré-lançamentos e sistema de pontos VIP.
-*   **ROI Projetado:** Manutenção da margem sem necessidade de cupons de desconto.
-
-### B. Cluster 02: Deal Seekers (Os Caçadores de Desconto)
-Grupo com extrema sensibilidade a preços e taxas de entrega. Possuem a maior taxa de retorno de produtos.
-*   **Ação:** Ofertas relâmpago de "queima de estoque" e bundles de frete grátis acima de um valor X.
-*   **ROI Projetado (Simulação):** Redução estimada de **15% nos custos logísticos** (prospecção teórica) via otimização de cestas de compra.
-
-### C. Cluster 03: High Potential (Prospects de Valor)
-Clientes com renda mensal alta, mas baixo gasto médio na loja. Ocupam muito tempo em redes sociais e smartphone.
-*   **Ação:** Campanhas de remarketing agressivas via Instagram/TikTok focadas em "lifestyle" e status.
-*   **ROI Projetado (Simulação):** Aumento projetado de **25% no Ticket Médio** deste grupo em 90 dias (cenário simulado).
-
----
-
-## 3. Top Drivers de Segmentação (Explicação do Modelo)
-1.  **Monthly Income:** O divisor de águas para o potencial de consumo.
-2.  **Online Trust Score:** Diferencia o cliente maduro do cliente receoso.
-3.  **Anos de Uso de Smartphone:** Forte correlator de maturidade digital e propensão a compras via App.
-
----
-
-## 4. Recomendações Acionáveis (Foco em ROI)
-
-> [!TIP]
-> **Prioridade 01: Micro-segmentação de E-mail Marketing**  
-> Parar imediatamente o envio global "Batch & Blast". Utilizar as tags de Cluster para disparar ofertas diferentes para o Core Lover (Status) e para o Deal Seeker (Preço).
-
-> [!IMPORTANT]
-> **Otimização de Políticas de Retorno**  
-> Identificamos que o grupo com maior retorno de mercadoria é o mais sensível a preço. Cobrar uma taxa simbólica de retorno para este grupo específico projeta uma economia estimada de até **R$ 85.000/mês** (cenário simulado) sem afetar os clientes VIP.
-
----
-
-## 5. Próximos Passos
-1.  **Sênior - Auditoria de Risco (Vitrine 05):** Cruzar dados de perdas hospitalares e fluxos financeiros para otimização de compliance.
-2.  **A/B Testing:** Validar as recomendações táticas por cluster em um grupo de controle.
-
----
-*Lucas - Cientista de Dados *
+Não alocar campanha, desconto ou meta por segmento a partir desta base. Documentar a
+origem dos dados e, para segmentar de verdade, usar dados transacionais da empresa
+rodando o mesmo pipeline (critério de k + estabilidade + perfil em unidade real),
+testando oferta por segmento com grupo de controle antes de prometer retorno.

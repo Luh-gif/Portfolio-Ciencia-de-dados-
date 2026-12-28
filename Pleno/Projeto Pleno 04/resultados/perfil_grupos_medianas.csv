@@ -1,0 +1,23 @@
+variavel,descricao,mediana_Grupo A,mediana_Grupo B,mediana_geral
+age,Idade (anos),49.0,49.0,49.0
+monthly_income,Renda mensal (unidade monetária não documentada),129489.0,134107.0,131916.0
+daily_internet_hours,Horas de internet/dia,6.0,6.0,6.0
+smartphone_usage_years,Anos de uso de smartphone,7.0,8.0,8.0
+social_media_hours,Horas de redes sociais/dia,2.5,2.5,2.5
+online_payment_trust_score,Confiança em pagamento online (1-10),5.0,6.0,5.0
+tech_savvy_score,Familiaridade com tecnologia (1-10),8.0,3.0,6.0
+monthly_online_orders,Pedidos online/mês,25.0,24.0,25.0
+monthly_store_visits,Visitas a loja/mês,9.0,10.0,9.0
+avg_online_spend,Gasto médio online (unidade não documentada),71582.5,77178.0,74859.0
+avg_store_spend,Gasto médio em loja (unidade não documentada),75451.0,76730.0,75936.0
+discount_sensitivity,Sensibilidade a desconto (1-10),5.0,6.0,6.0
+return_frequency,Frequência de devolução,4.0,5.0,4.0
+avg_delivery_days,Prazo médio de entrega (dias),4.0,4.0,4.0
+delivery_fee_sensitivity,Sensibilidade a frete (1-10),5.0,6.0,5.0
+free_return_importance,Importância de devolução grátis (1-10),5.0,5.0,5.0
+product_availability_online,Disponibilidade online percebida (1-10),5.0,6.0,6.0
+impulse_buying_score,Compra por impulso (1-10),6.0,5.0,5.0
+need_touch_feel_score,Necessidade de tocar no produto (1-10),6.0,5.0,5.0
+brand_loyalty_score,Lealdade à marca (1-10),5.0,6.0,6.0
+environmental_awareness,Consciência ambiental (1-10),5.0,6.0,5.0
+time_pressure_level,Pressão de tempo (1-10),6.0,5.0,6.0

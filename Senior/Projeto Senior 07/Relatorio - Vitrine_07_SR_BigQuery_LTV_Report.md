@@ -1,35 +1,58 @@
-# Relatório Executivo: Otimização de LTV e Churn Predict via BigQuery ML
+# Relatório — LTV com janelas separadas (versão corrigida)
 
-**Data:** 27 de Abril de 2026  
-**Status:** Finalizado para Apresentação  
-**Responsável:** Consultoria de Dados (Lucas - Cientista de Dados)
+Responsável: Lucas — júnior em dados, 5+ anos de
+administração/finanças/auditoria.
+Detalhe, método e reprodução: [`walkthrough.md`](walkthrough.md) ·
+SQL: [`Queries_SQL_Senior.md`](Queries_SQL_Senior.md)
 
----
+## Resumo
 
-## Resumo Executivo
-Esta análise foi conduzida sobre o dataset público "TheLook eCommerce" (disponível publicamente nos conjuntos de dados públicos do Google BigQuery), que contém dados simulados de clientes, produtos e transações de um e-commerce de moda global. Os dados originais foram estruturados e modelados para demonstrar metodologias avançadas de cálculo de LTV (Lifetime Value) preditivo e propensão de churn via BigQuery ML. Todas as estimativas de ROI, economias de aquisição e incrementos de receita descritos neste relatório refletem projeções teóricas simuladas para validação de cenários de negócios.
+O projeto estima quanto um cliente tende a gerar nos 180 dias seguintes
+a partir dos seus primeiros 90 dias, para orientar onde investir
+marketing e atendimento. A versão anterior tinha um erro que invalidava
+qualquer número: previa a receita total do período usando pedidos e
+ticket médio **do mesmo período** (vazamento — receita ≈ pedidos ×
+ticket), não salvou nenhuma avaliação, e o dashboard mostrava dados
+mockados que brigavam com o relatório. Churn era citado sem existir
+modelo de churn. Tudo isso foi corrigido ou removido.
 
-Este projeto implementa uma solução de inteligência de dados em larga escala utilizando o **Google BigQuery** para prever o valor de vida útil (LTV) dos clientes do e-commerce *TheLook*. Através do uso de SQL Avançado e BigQuery ML, identificamos os segmentos de maior valor e clientes em risco de evasão, permitindo uma alocação de orçamento de marketing 20% (cenário simulado) mais eficiente.
+## O que foi executado de verdade
 
-## Principais Insights (Projetados)
-*   **Segmentação de Elite:** 5% dos clientes representam 40% da receita total projetada para os próximos 12 meses.
-*   **Drivers de Valor:** O número de categorias distintas compradas no primeiro mês é o principal preditor de LTV alto.
-*   **Eficiência de Canal:** Clientes originados de busca orgânica possuem um LTV 15% (cenário simulado) superior aos de redes sociais.
+Uma **simulação didática local** com 6.000 clientes sintéticos (seed 42,
+`analise_corrigida.py`), comparando os desenhos em teste temporal por
+cohort. **Não são resultados do TheLook.**
 
-## Impacto Financeiro Estimado
-*   **Redução de CAC (Custo de Aquisição):** Estimativa de economia de R$ 45.000/mês (cenário simulado) ao pausar campanhas para perfis de baixo LTV.
-*   **Aumento de Receita:** Incremento de 12% (cenário simulado) via campanhas de reativação (retargeting) para clientes com alta propensão de compra e alto LTV.
+| Modelo | R² no teste | Leitura |
+|---|---:|---|
+| Com vazamento (desenho antigo) | 0,83 | Ilusão: reconstrói o passado |
+| Correto (90d → 180d) | 0,17 | Honesto; ordena melhor que o acaso |
+| Baseline (média) | −0,00 | Referência mínima |
 
-## Recomendações Acionáveis
-1. **Priorização de Atendimento:** Direcionar o time de CS para os Top 10% clientes com maior LTV projetado.
-2. **Campanhas de Upsell:** Criar bundles de produtos para clientes que compram em categorias únicas, estimulando a diversificação (driver principal de LTV).
+Os 10% de clientes apontados pelo modelo correto concentraram 28,5% da
+receita futura real do teste simulado (aleatório: 10%). Fonte:
+`resultados/metricas.json`, `resultados/comparacao_modelos.csv`,
+`resultados/decis_modelo_correto.csv`, figuras em `figures/`.
 
----
+## O que está pronto mas não executado
 
-## Roadmap de Evolução Recomendado
-*   **Integração e Retreino Automático:** Configurar pipelines automatizados no Cloud Composer (Apache Airflow) para retreinar o modelo BQML mensalmente com novos cohorts de clientes.
-*   **Sofisticação Algorítmica:** Testar algoritmos não-lineares nativos do BigQuery (como Boosted Trees) para capturar interações complexas entre variáveis.
-*   **Automação de Acionamento (CRM):** Conectar as predições de propensão de churn e LTV do BigQuery a ferramentas de automação de marketing (ex: Salesforce, Braze) para ativação em tempo real.
+O SQL corrigido para o TheLook no BigQuery (`Queries_SQL_Senior.md`):
+janelas de observação/alvo separadas, cohorts elegíveis sem censura,
+divisão temporal, treino, `ML.EVALUATE` no teste, baseline e decis —
+com o que salvar explicitado. Sem acesso ao BigQuery neste ambiente,
+**nenhum número de LTV, canal, CAC ou receita do TheLook é afirmado**.
 
----
-*Lucas - Cientista de Dados*
+## Números removidos
+
+"5% = 40% da receita", LTV de canal (+15% vs +81% do mock), economia de
+R$ 45 mil/mês de CAC, +12% de receita, alocação 20% mais eficiente,
+principal preditor sem importância salva, churn/drivers e forecast
+aleatório. Sem premissas e sem medição, não são estimativas — são
+chutes, e saíram.
+
+## Recomendação
+
+Não alocar orçamento com base neste projeto ainda. Próximo passo é
+executar o SQL no BigQuery, salvar avaliação/baseline/decis e, se a
+ordenação se confirmar, definir investimento por decil previsto com
+teste controlado. Numa empresa real, o mesmo desenho roda sobre o
+histórico dela, com cohort e janelas ajustados ao ciclo de compra.

@@ -1,109 +1,95 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-import plotly.express as px
-import plotly.graph_objects as go
-from datetime import datetime, timedelta
+"""Dashboard do projeto LTV — camada visual da SIMULAÇÃO DIDÁTICA.
 
-# Configuração da Página (Premium Dark Mode)
-st.set_page_config(
-    page_title="AntiGravity | Executive Data Intelligence",
-    page_icon="🚀",
-    layout="wide",
-    initial_sidebar_state="expanded"
+Este dashboard NÃO lê o BigQuery nem o TheLook. Ele lê os arquivos que
+``analise_corrigida.py`` gera em ``resultados/`` a partir de dados
+sintéticos com seed fixa, só para demonstrar o vazamento do desenho antigo
+e a correção por janelas separadas (observação 90d -> alvo 180d).
+
+A versão anterior deste arquivo usava números mockados digitados no código
+(LTV por canal, churn, drivers, forecast aleatório) que brigavam com o
+relatório. Tudo isso foi removido: aqui só aparece número que existe em
+``resultados/metricas.json`` / CSVs, sempre rotulado como simulação.
+
+Uso:
+    python analise_corrigida.py        # gera resultados/ primeiro
+    streamlit run Dashboard_Senior_LTV.py
+"""
+
+import json
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+PROJECT_DIR = Path(__file__).resolve().parent
+RESULTADOS = PROJECT_DIR / "resultados"
+
+st.set_page_config(page_title="LTV — simulação didática", layout="wide")
+st.title("LTV com janelas separadas — simulação didática")
+st.warning(
+    "Dados sintéticos gerados por `analise_corrigida.py` (seed 42). "
+    "Isto NÃO é resultado do TheLook, de clientes reais, nem de churn. "
+    "O SQL para o resultado real está em `Queries_SQL_Senior.md` e ainda "
+    "precisa ser executado no BigQuery com a avaliação salva."
 )
 
-# Estilização CSS Customizada para visual Premium
-st.markdown("""
-    <style>
-    .main { background-color: #0E1117; }
-    .stMetric { background-color: #161B22; padding: 20px; border-radius: 10px; border: 1px solid #30363D; }
-    .stAlert { background-color: #161B22; border: 1px solid #30363D; color: #E6EDF3; }
-    div[data-testid="stMetricValue"] { color: #00FFA3; font-weight: bold; }
-    </style>
-    """, unsafe_allow_html=True)
+metricas_path = RESULTADOS / "metricas.json"
+if not metricas_path.exists():
+    st.error("`resultados/metricas.json` não existe. "
+             "Rode `python analise_corrigida.py` antes.")
+    st.stop()
 
-# --- MOCK DA CAMADA DE DADOS (Simula retorno de queries do BigQuery para deploy público) ---
-def get_data():
-    channels = ['Google Ads', 'Facebook Ads', 'Organic Search', 'Email Marketing', 'Referral']
-    data = {
-        'Channel': channels,
-        'LTV_Mean': [4500, 3200, 5800, 4100, 3900],
-        'Churn_Rate': [0.12, 0.18, 0.08, 0.15, 0.10],
-        'Active_Users': [1200, 1500, 800, 2000, 500]
-    }
-    return pd.DataFrame(data)
+metricas = json.loads(metricas_path.read_text(encoding="utf-8"))
+modelos = metricas["modelos"]
+dados = metricas["dados"]
 
-df = get_data()
-
-# --- SIDEBAR (Filtros e Controles) ---
-st.sidebar.image("https://img.icons8.com/fluency/96/artificial-intelligence.png", width=80)
-st.sidebar.title("Data Intelligence")
-st.sidebar.markdown("---")
-
-st.sidebar.subheader("🎯 Simulador de Impacto (ROI)")
-retention_gain = st.sidebar.slider("Redução de Churn Alvo (%)", 0, 50, 15)
-cost_per_action = st.sidebar.number_input("Custo por Ação de Retenção (R$)", 5.0, 100.0, 25.0)
-
-st.sidebar.markdown("---")
-st.sidebar.info("Dashboard Estratégico v1.0\nFocado em LTV & Proteção de Receita.")
-
-# --- CABEÇALHO ---
-st.title("🚀 Inteligência Estratégica: LTV & Churn Predict")
-st.markdown("*Análise de valor vitalício e predição de risco em tempo real via BigQuery.*")
-
-# --- KPI CARDS ---
 col1, col2, col3 = st.columns(3)
+col1.metric("R² com vazamento (desenho antigo)",
+            f"{modelos['com_vazamento']['r2']:.2f}",
+            help="Prevê a receita do período com pedidos/ticket do mesmo "
+                 "período: R² inflado, inútil para decisão.")
+col2.metric("R² correto (90d -> 180d)",
+            f"{modelos['correto_janelas_separadas']['r2']:.2f}",
+            help="Só primeiros 90 dias preveem os 180 seguintes, "
+                 "teste temporal por cohort.")
+col3.metric("Captura nos top 10% previstos",
+            f"{modelos['correto_janelas_separadas']['captura_receita_futura_top10pct_previsto_pct']:.1f}%",
+            help="Fatia da receita futura real concentrada nos 10% que o "
+                 "modelo aponta. Aleatório seria 10%.")
 
-total_revenue_at_risk = (df['Active_Users'] * df['Churn_Rate'] * df['LTV_Mean']).sum()
-avg_ltv = df['LTV_Mean'].mean()
-roi_est = ((total_revenue_at_risk * (retention_gain/100)) / (df['Active_Users'].sum() * cost_per_action)) * 100
+st.caption(
+    f"Clientes sintéticos: {dados['n_clientes']} "
+    f"(treino {dados['n_treino_cohorts_0_a_7']}, "
+    f"teste {dados['n_teste_cohorts_8_a_11']}); "
+    f"receita futura zero em "
+    f"{dados['share_clientes_receita_futura_zero_pct']:.1f}% dos clientes. "
+    "Unidade monetária sintética, sem moeda real."
+)
 
-with col1:
-    st.metric("Receita Sob Risco (Churn)", f"R$ {total_revenue_at_risk/1000:,.0f}k", delta="-12% vs mês ant.")
-with col2:
-    st.metric("LTV Médio Projetado", f"R$ {avg_ltv:,.2f}", delta="+5.2%")
-with col3:
-    st.metric("ROI Estimado Retenção", f"{roi_est:.1f}%", delta="High Impact", delta_color="normal")
+comparacao = pd.read_csv(RESULTADOS / "comparacao_modelos.csv")
+st.subheader("Comparação de modelos (teste temporal)")
+st.dataframe(comparacao, use_container_width=True)
+st.caption("MAE do modelo com vazamento não é comparável ao do correto: "
+           "os alvos diferem (período inteiro vs 180 dias futuros). "
+           "Compare o R² e, principalmente, o desenho.")
 
-# --- INSIGHT GERADO POR IA ---
-st.markdown("---")
-st.warning(f"🤖 **INSIGHT ANTI-GRAVITY:** Identificamos que o canal **'Organic Search'** possui o maior LTV (R$ 5.800), mas está perdendo volume. Se reduzirmos o churn em **{retention_gain}%**, protegeremos aproximadamente **R$ {(total_revenue_at_risk * (retention_gain/100))/1000:,.0f}k** de receita no próximo trimestre.")
+decis = pd.read_csv(RESULTADOS / "decis_modelo_correto.csv")
+st.subheader("Receita futura real por decil previsto (modelo correto)")
+fig = px.bar(decis, x="decil_previsto",
+             y="share_receita_futura_real_pct",
+             labels={"decil_previsto": "Decil previsto (1 = maior LTV)",
+                     "share_receita_futura_real_pct":
+                         "% da receita futura real"})
+fig.add_hline(y=10, line_dash="dash",
+              annotation_text="10% = sorteio aleatório")
+st.plotly_chart(fig, use_container_width=True)
 
-# --- GRÁFICOS ---
-col_left, col_right = st.columns([2, 1])
-
-with col_left:
-    st.subheader("📈 LTV por Canal de Aquisição")
-    fig_ltv = px.bar(df, x='Channel', y='LTV_Mean', color='LTV_Mean', 
-                     color_continuous_scale='Viridis', template='plotly_dark')
-    fig_ltv.update_layout(showlegend=False)
-    st.plotly_chart(fig_ltv, use_container_width=True)
-
-with col_right:
-    st.subheader("⚠️ Top Drivers de Churn")
-    drivers = pd.DataFrame({
-        'Fator': ['Tempo Entrega', 'Preço', 'Suporte', 'UX App', 'Produto'],
-        'Impacto': [0.45, 0.30, 0.15, 0.08, 0.02]
-    })
-    fig_drivers = px.bar(drivers, y='Fator', x='Impacto', orientation='h', 
-                         template='plotly_dark', color_discrete_sequence=['#00FFA3'])
-    st.plotly_chart(fig_drivers, use_container_width=True)
-
-# --- FORECAST AREA ---
-st.subheader("📅 Forecast de Receita (Próximos 90 dias)")
-dates = [datetime.now() + timedelta(days=i) for i in range(90)]
-forecast_values = np.cumsum(np.random.normal(500, 100, 90)) + 50000
-fig_forecast = go.Figure()
-fig_forecast.add_trace(go.Scatter(x=dates, y=forecast_values, mode='lines', 
-                                 line=dict(color='#00FFA3', width=3), name='Forecast'))
-fig_forecast.add_trace(go.Scatter(x=dates, y=forecast_values*1.1, fill=None, mode='lines', 
-                                 line_color='rgba(0,255,163,0.1)', showlegend=False))
-fig_forecast.add_trace(go.Scatter(x=dates, y=forecast_values*0.9, fill='tonexty', mode='lines', 
-                                 line_color='rgba(0,255,163,0.1)', name='Intervalo Confiança'))
-fig_forecast.update_layout(template='plotly_dark', margin=dict(l=0, r=0, t=0, b=0))
-st.plotly_chart(fig_forecast, use_container_width=True)
-
-# --- FOOTER ---
-st.markdown("---")
-st.markdown("<center>Powered by <b>AntiGravity Data Intelligence</b> | Senior Data Consulting</center>", unsafe_allow_html=True)
+st.subheader("O que este dashboard não mostra")
+st.markdown(
+    "- LTV por canal, CAC ou economia: sem rodar o SQL no TheLook e salvar "
+    "a avaliação, qualquer número seria inventado.\n"
+    "- Churn: não é modelado neste projeto.\n"
+    "- Forecast de receita: previsão de LTV por cliente não é forecast "
+    "financeiro da empresa."
+)

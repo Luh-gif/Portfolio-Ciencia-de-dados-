@@ -1,0 +1,42 @@
+{
+  "registros": 10248,
+  "cidades": 122,
+  "paises": 80,
+  "meses": [
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03"
+  ],
+  "itens_monitorados": 14,
+  "cidade_meses": 732,
+  "definicao_cesta_verificada": "Breakfast_Basket_USD = Milk_1L + Bread_500g + Eggs_12 + Rice_1kg",
+  "erro_maximo_definicao_cesta_usd": 3.552713678800501e-15,
+  "cesta_media_usd": 9.56,
+  "cesta_mediana_usd": 9.16,
+  "cesta_min_usd": 2.84,
+  "cesta_max_usd": 20.61,
+  "razao_max_min_cidade_mes": 7.26,
+  "cidade_mais_cara_media_periodo": {
+    "cidade": "Vancouver",
+    "pais": "Canada",
+    "cesta_media_usd": 20.3
+  },
+  "cidade_mais_barata_media_periodo": {
+    "cidade": "Hyderabad",
+    "pais": "India",
+    "cesta_media_usd": 2.93
+  },
+  "razao_mais_cara_mais_barata_media": 6.92,
+  "variacao_cesta_media_primeiro_ultimo_mes_pct": 3.7,
+  "correlacoes_preco_destaque": {
+    "leite_x_pao": 0.382,
+    "pao_x_ovos": 0.78,
+    "leite_x_ovos": 0.348,
+    "leite_x_banana": 0.855
+  },
+  "fonte_nas_urls": "numbeo.com (URL por cidade em Source_URL)",
+  "aviso": "Sem transações não há market basket/Apriori; correlação de preços entre cidades não prova compra conjunta, demanda, elasticidade ou margem."
+}

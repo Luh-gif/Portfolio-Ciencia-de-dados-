@@ -10,3 +10,5 @@ tqdm
 fsspec
 streamlit
 pytest
+shap
+duckdb

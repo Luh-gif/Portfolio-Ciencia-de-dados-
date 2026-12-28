@@ -1,42 +1,55 @@
-# Relatório Executivo: Análise de Fluxo Financeiro e Gestão de Risco (Projeto PaySim)
+# Relatório executivo — Diagnóstico de fraude PaySim (versão corrigida)
 
-**Data:** 27 de Abril de 2026  
-**Responsável:** Consultoria de Dados  (Lucas - Cientista de Dados )
-**Escopo:** Diagnóstico de integridade, comportamento de uso e detecção de anomalias financeiras.
+Responsável: Lucas — júnior em dados, 5+ anos de
+administração/finanças/auditoria.
+Detalhe técnico e reprodução: [`../walkthrough.md`](../walkthrough.md).
 
----
+## Resumo
 
-## 1. Resumo Executivo
+Este projeto é um **diagnóstico em SQL** sobre o PaySim, base pública
+**sintética** de mobile money. Ele foi desenhado para responder onde a
+fraude rotulada se concentra, se o padrão "esvaziar a conta" (valor ≈
+saldo de origem) sustenta uma regra de bloqueio e quanto a trava
+existente (`isFlaggedFraud`) acerta — medindo também quantos clientes
+bons cada regra atingiria.
 
-Esta análise foi conduzida sobre o dataset público sintético PaySim, utilizado para simular comportamento transacional e padrões de fraude em ambiente de mobile money. Os valores apresentados refletem a escala do dataset simulado e servem como demonstração de metodologia analítica.
+**Não há resultado numérico para apresentar ainda.** A base bruta não
+está no repositório, não há tabela de resultado salva e o notebook
+BigQuery está sem outputs. Os números da versão anterior deste relatório
+("R$ 12 bilhões em perdas", shares por canal, pico às 18h, "−40% com
+2FA") foram **removidos por falta de lastro**: eram a escala da
+simulação rebatizada em reais, resultados de query não salvos e cenário
+sem premissas. A lista completa está em `../resultados/metricas.json`.
 
-Esta análise detalha a operação de um sistema financeiro processando mais de **6,3 milhões de transações**, totalizando um volume circulante bilionário. Identificamos que a operação está concentrada em dois produtos principais (**TRANSFER** e **CASH_OUT**), que juntos dominam **77% do volume financeiro**. Embora a operação seja robusta, do modelo simulado indica um vazamento de capital projetado na ordem de R$ 12 bilhões, concentrado exclusivamente nos canais de saída. A estratégia recomendada foca na blindagem desses canais e na otimização da infraestrutura para os picos de demanda identificados às 18:00h.
+## O que o projeto entrega hoje
 
-## 2. Principais Insights e Impacto Financeiro
+- SQL completo e consistente para BigQuery (`../src/BigQuery_Analysis.sql`)
+  e DuckDB local (`../src/queries_duckdb.sql`), incluindo as consultas que
+  faltavam: padrão valor/saldo com precisão/recall/falsos positivos,
+  avaliação de `isFlaggedFraud` e window functions reais (share,
+  velocidade em 24h, ranking de destinos).
+- Script executável (`../analise_corrigida.py`) que, sem a base, registra
+  o status honesto e valida as consultas numa fixture sintética; com o
+  CSV do PaySim, gera as tabelas de resultado e figuras SVG.
+- O enquadramento correto: diagnóstico que antecede a regra, não
+  "detecção de fraude" nem ROI prometido.
 
-*   **Concentração de Volume (Pareto de Produtos):** As transações de tipo `TRANSFER` (42,4%) e `CASH_OUT` (34,5%) são os pilares da receita e movimentação. Qualquer falha nesses serviços impacta quase 80% do tráfego financeiro da instituição.
-*   **Vulnerabilidade Crítica:** 100% das fraudes detectadas estão nos canais de saída. O ticket médio das fraudes é significativamente superior ao das transações lícitas, indicando ataques direcionados a contas de alto valor.
-*   **Sazonalidade de Stress:** O sistema apresenta um pico de uso consistente às **18:00h**, com mais de 640 mil transações em uma única hora. A estabilidade do sistema nesse horário é crítica para a experiência do usuário.
+## Decisão recomendada
 
-## 3. Top Drivers e Fatores Críticos
+Nenhuma decisão de bloqueio ou investimento sai deste relatório sem a
+base rodada. Com as tabelas salvas, a decisão seria escolher o limiar da
+regra pelo equilíbrio entre fraude capturada e cliente bom atingido,
+comparar com a trava atual e testar em modo sombra antes de bloquear.
+Qualquer estimativa de economia exigiria premissas explícitas de perda
+confirmada, fração barrada e custo do falso positivo — nenhuma delas
+existe hoje, então nenhum percentual é afirmado.
 
-1.  **Canal de Vazamento (Leaking):** O tipo `TRANSFER` é o driver número 1 de perda financeira absoluta.
-2.  **Velocidade de Transação:** Identificamos que transações fraudulentas frequentemente ocorrem em sequências rápidas que zeram o saldo da conta de origem.
-3.  **HNW (High Net Worth) Risks:** Clientes com movimentações individuais acima de R$ 90 milhões representam um risco concentrado de compliance e liquidez.
+## Próximos passos
 
-## 4. Recomendações Acionáveis e Projeção de ROI
-
-| Recomendação | Ação Prática | ROI Estimado (Projetado) |
-| :--- | :--- | :--- |
-| **Blindagem de Saída** | Implementar aprovação em duas etapas (2FA) para `TRANSFER > R$ 100k`. | Redução de até **40% (R$ 4.8B)** nas perdas por fraude. |
-| **Monitoramento de Pico** | Escalar infraestrutura de nuvem (Auto-scaling) entre 16:00h e 20:00h. | Redução de latência e prevenção de Churn por falha técnica. |
-| **Regra de Saldo** | Bloqueio automático de transações que não reconciliam com o saldo anterior. | Mitigação imediata de anomalias de sistema e ataques de injeção. |
-
-## 5. Próximos Passos Sugeridos
-
-1.  **[Prioridade Alta]** Desenvolvimento de um modelo de Machine Learning (Random Forest ou XGBoost) focado na propensão de fraude para os canais TRANSFER/CASH_OUT.
-2.  **[Compliance]** Revisão de limites diários para os top 1% de clientes com maior volume de movimentação.
-3.  **[Engenharia]** Migração do pipeline local (DuckDB) para o ambiente de produção (BigQuery) visando monitoramento em tempo real.
-
----
-*Lucas - Cientista de Dados *
+1. Rodar `analise_corrigida.py --csv paysim.csv` (ou o SQL no BigQuery) e
+   salvar as tabelas em `resultados/`.
+2. Só então reescrever este relatório com os números das tabelas, na
+   unidade da simulação, sem converter para reais.
+3. Se o padrão valor/saldo se confirmar com falso positivo aceitável,
+   desenhar a regra em modo sombra; modelo de classificação é etapa
+   posterior, com avaliação temporal e custo de falso positivo.

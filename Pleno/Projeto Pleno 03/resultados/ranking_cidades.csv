@@ -1,0 +1,123 @@
+City,Country,Region,Continent,cesta_media_usd,cesta_min_usd,cesta_max_usd,desvio_entre_meses,meses,indice_vs_media_global_100
+Vancouver,Canada,North America,North America,20.302,19.55,20.61,0.4,6,212.3
+Toronto,Canada,North America,North America,19.803,19.58,20.07,0.233,6,207.1
+Hong Kong,Hong Kong,East Asia,Asia,19.165,19.0,19.44,0.157,6,200.4
+Montreal,Canada,North America,North America,19.12,18.45,19.58,0.427,6,199.9
+Taipei,Taiwan,East Asia,Asia,19.01,18.71,19.32,0.235,6,198.8
+Zurich,Switzerland,Western Europe,Europe,18.035,17.6,18.34,0.264,6,188.6
+New York,United States,North America,North America,16.688,16.18,17.02,0.326,6,174.5
+San Francisco,United States,North America,North America,16.12,15.63,16.47,0.289,6,168.6
+Oslo,Norway,Western Europe,Europe,16.063,15.89,16.25,0.172,6,168.0
+Los Angeles,United States,North America,North America,15.44,15.26,15.72,0.175,6,161.5
+Seoul,South Korea,East Asia,Asia,15.433,15.27,15.63,0.151,6,161.4
+Copenhagen,Denmark,Western Europe,Europe,15.315,15.01,15.55,0.209,6,160.1
+Tel Aviv,Israel,MENA,Asia,15.165,14.77,15.57,0.334,6,158.6
+Miami,United States,North America,North America,14.933,14.64,15.22,0.247,6,156.2
+Chicago,United States,North America,North America,14.705,14.49,14.89,0.178,6,153.8
+Auckland,New Zealand,Oceania,Oceania,13.958,13.32,14.26,0.327,6,146.0
+Houston,United States,North America,North America,13.925,13.55,14.2,0.247,6,145.6
+Wellington,New Zealand,Oceania,Oceania,13.513,13.18,13.77,0.238,6,141.3
+Stockholm,Sweden,Western Europe,Europe,13.295,13.14,13.46,0.144,6,139.0
+Vienna,Austria,Western Europe,Europe,13.153,12.96,13.27,0.111,6,137.5
+Sydney,Australia,Oceania,Oceania,13.087,12.85,13.26,0.161,6,136.8
+Perth,Australia,Oceania,Oceania,12.745,12.55,12.89,0.155,6,133.3
+Shanghai,China,East Asia,Asia,12.57,12.33,12.94,0.226,6,131.4
+Brisbane,Australia,Oceania,Oceania,12.457,12.12,12.62,0.202,6,130.3
+Milan,Italy,Western Europe,Europe,12.408,12.06,12.65,0.213,6,129.8
+Shenzhen,China,East Asia,Asia,12.372,12.1,12.52,0.162,6,129.4
+Beijing,China,East Asia,Asia,12.352,12.12,12.63,0.205,6,129.2
+Lagos,Nigeria,Sub-Saharan Africa,Africa,12.265,11.87,12.56,0.267,6,128.3
+Melbourne,Australia,Oceania,Oceania,12.092,11.8,12.33,0.21,6,126.4
+Guangzhou,China,East Asia,Asia,12.087,11.79,12.27,0.184,6,126.4
+Rome,Italy,Western Europe,Europe,12.015,11.92,12.09,0.062,6,125.6
+Abuja,Nigeria,Sub-Saharan Africa,Africa,11.943,11.57,12.21,0.236,6,124.9
+Amsterdam,Netherlands,Western Europe,Europe,11.93,11.76,12.05,0.104,6,124.8
+Singapore,Singapore,Southeast Asia,Asia,11.773,11.5,11.93,0.165,6,123.1
+Florence,Italy,Western Europe,Europe,11.705,11.44,11.85,0.149,6,122.4
+Dublin,Ireland,Western Europe,Europe,11.592,11.36,11.79,0.167,6,121.2
+Athens,Greece,Western Europe,Europe,11.57,11.21,11.69,0.189,6,121.0
+Paris,France,Western Europe,Europe,11.332,11.13,11.5,0.133,6,118.5
+London,United Kingdom,Western Europe,Europe,11.263,11.0,11.4,0.142,6,117.8
+Montevideo,Uruguay,Latin America,South America,10.817,10.53,11.03,0.198,6,113.1
+Brussels,Belgium,Western Europe,Europe,10.763,10.49,11.09,0.203,6,112.6
+Munich,Germany,Western Europe,Europe,10.727,10.52,10.97,0.195,6,112.2
+Edinburgh,United Kingdom,Western Europe,Europe,10.628,10.45,10.83,0.157,6,111.1
+Doha,Qatar,MENA,Asia,10.57,10.21,10.82,0.245,6,110.5
+Lyon,France,Western Europe,Europe,10.535,10.31,10.65,0.129,6,110.2
+Tokyo,Japan,East Asia,Asia,10.535,10.19,10.86,0.239,6,110.2
+Manchester,United Kingdom,Western Europe,Europe,10.458,10.21,10.65,0.171,6,109.4
+Hamburg,Germany,Western Europe,Europe,10.398,10.03,10.6,0.227,6,108.7
+Helsinki,Finland,Western Europe,Europe,10.36,10.1,10.5,0.164,6,108.3
+Mexico City,Mexico,Latin America,North America,10.14,9.83,10.39,0.191,6,106.0
+Osaka,Japan,East Asia,Asia,10.085,9.94,10.33,0.145,6,105.5
+Berlin,Germany,Western Europe,Europe,9.988,9.78,10.17,0.162,6,104.4
+Ljubljana,Slovenia,Eastern Europe,Europe,9.877,9.67,10.04,0.128,6,103.3
+Muscat,Oman,MENA,Asia,9.872,9.38,10.21,0.302,6,103.2
+Dubai,United Arab Emirates,MENA,Asia,9.823,9.62,10.09,0.175,6,102.7
+Sofia,Bulgaria,Eastern Europe,Europe,9.777,9.59,10.12,0.205,6,102.2
+Lima,Peru,Latin America,South America,9.63,9.42,9.76,0.115,6,100.7
+Guadalajara,Mexico,Latin America,North America,9.602,9.25,9.86,0.21,6,100.4
+Abu Dhabi,United Arab Emirates,MENA,Asia,9.412,9.18,9.61,0.164,6,98.4
+Beirut,Lebanon,MENA,Asia,9.293,9.04,9.54,0.22,6,97.2
+Buenos Aires,Argentina,Latin America,South America,9.107,8.89,9.27,0.167,6,95.2
+Bucharest,Romania,Eastern Europe,Europe,9.092,8.99,9.23,0.096,6,95.1
+Vilnius,Lithuania,Eastern Europe,Europe,9.012,8.87,9.25,0.151,6,94.2
+Zagreb,Croatia,Eastern Europe,Europe,8.983,8.78,9.2,0.177,6,93.9
+Santiago,Chile,Latin America,South America,8.977,8.7,9.17,0.175,6,93.9
+Lisbon,Portugal,Western Europe,Europe,8.828,8.55,8.97,0.152,6,92.3
+Barcelona,Spain,Western Europe,Europe,8.803,8.47,9.02,0.199,6,92.1
+Bratislava,Slovakia,Eastern Europe,Europe,8.72,8.46,8.84,0.149,6,91.2
+Prague,Czech Republic,Eastern Europe,Europe,8.648,8.43,8.93,0.18,6,90.4
+Madrid,Spain,Western Europe,Europe,8.568,8.34,8.71,0.142,6,89.6
+Riyadh,Saudi Arabia,MENA,Asia,8.548,8.28,8.77,0.19,6,89.4
+Manama,Bahrain,MENA,Asia,8.437,8.18,8.62,0.166,6,88.2
+Jeddah,Saudi Arabia,MENA,Asia,8.42,8.23,8.61,0.127,6,88.0
+Riga,Latvia,Eastern Europe,Europe,8.347,8.15,8.55,0.164,6,87.3
+Budapest,Hungary,Eastern Europe,Europe,8.315,8.18,8.43,0.102,6,86.9
+Warsaw,Poland,Eastern Europe,Europe,8.198,7.98,8.42,0.156,6,85.7
+Harare,Zimbabwe,Sub-Saharan Africa,Africa,7.998,7.75,8.26,0.193,6,83.6
+Bangkok,Thailand,Southeast Asia,Asia,7.935,7.73,8.09,0.132,6,83.0
+Krakow,Poland,Eastern Europe,Europe,7.825,7.56,7.98,0.156,6,81.8
+Kuala Lumpur,Malaysia,Southeast Asia,Asia,7.688,7.49,7.82,0.125,6,80.4
+Kuwait City,Kuwait,MENA,Asia,7.622,7.38,7.81,0.196,6,79.7
+Tallinn,Estonia,Eastern Europe,Europe,7.585,7.48,7.68,0.074,6,79.3
+Santo Domingo,Dominican Republic,Latin America,North America,7.532,7.37,7.66,0.133,6,78.8
+Bogota,Colombia,Latin America,South America,7.475,7.22,7.64,0.155,6,78.2
+Belgrade,Serbia,Eastern Europe,Europe,7.358,7.19,7.5,0.131,6,76.9
+Johannesburg,South Africa,Sub-Saharan Africa,Africa,7.353,7.06,7.6,0.201,6,76.9
+Cape Town,South Africa,Sub-Saharan Africa,Africa,7.245,6.95,7.48,0.19,6,75.8
+Manila,Philippines,Southeast Asia,Asia,7.237,7.06,7.4,0.121,6,75.7
+Medellin,Colombia,Latin America,South America,7.217,7.06,7.34,0.098,6,75.5
+Amman,Jordan,MENA,Asia,6.96,6.76,7.2,0.176,6,72.8
+Cebu,Philippines,Southeast Asia,Asia,6.883,6.73,6.98,0.106,6,72.0
+Rio de Janeiro,Brazil,Latin America,South America,6.872,6.74,7.1,0.131,6,71.9
+Quito,Ecuador,Latin America,South America,6.862,6.69,6.96,0.095,6,71.8
+Sao Paulo,Brazil,Latin America,South America,6.612,6.43,6.73,0.111,6,69.1
+Colombo,Sri Lanka,South Asia,Asia,6.473,6.25,6.62,0.132,6,67.7
+Istanbul,Turkey,MENA,Europe,6.41,6.22,6.55,0.131,6,67.0
+Baghdad,Iraq,MENA,Asia,6.267,6.06,6.41,0.116,6,65.5
+Ankara,Turkey,MENA,Europe,6.027,5.8,6.17,0.14,6,63.0
+Kyiv,Ukraine,Eastern Europe,Europe,5.84,5.7,5.98,0.099,6,61.1
+Ho Chi Minh City,Vietnam,Southeast Asia,Asia,5.642,5.49,5.72,0.086,6,59.0
+Moscow,Russia,Eastern Europe,Europe,5.603,5.39,5.72,0.13,6,58.6
+Jakarta,Indonesia,Southeast Asia,Asia,5.503,5.45,5.59,0.05,6,57.5
+Almaty,Kazakhstan,Central Asia,Asia,5.485,5.38,5.56,0.069,6,57.4
+Hanoi,Vietnam,Southeast Asia,Asia,5.373,5.26,5.46,0.071,6,56.2
+Surabaya,Indonesia,Southeast Asia,Asia,5.31,5.23,5.39,0.073,6,55.5
+Astana,Kazakhstan,Central Asia,Asia,5.302,5.2,5.4,0.079,6,55.4
+Casablanca,Morocco,North Africa,Africa,4.922,4.74,5.12,0.14,6,51.5
+Cairo,Egypt,MENA,Africa,4.908,4.78,5.03,0.1,6,51.3
+Nairobi,Kenya,Sub-Saharan Africa,Africa,4.72,4.57,4.87,0.115,6,49.4
+Mombasa,Kenya,Sub-Saharan Africa,Africa,4.463,4.3,4.58,0.106,6,46.7
+Algiers,Algeria,North Africa,Africa,4.338,4.23,4.44,0.081,6,45.4
+Karachi,Pakistan,South Asia,Asia,3.832,3.71,3.91,0.077,6,40.1
+Lahore,Pakistan,South Asia,Asia,3.702,3.62,3.78,0.064,6,38.7
+Tehran,Iran,MENA,Asia,3.665,3.54,3.78,0.094,6,38.3
+Kathmandu,Nepal,South Asia,Asia,3.64,3.5,3.73,0.087,6,38.1
+Dhaka,Bangladesh,South Asia,Asia,3.58,3.49,3.66,0.066,6,37.4
+Mumbai,India,South Asia,Asia,3.26,3.17,3.35,0.064,6,34.1
+Tunis,Tunisia,North Africa,Africa,3.16,3.04,3.26,0.092,6,33.0
+Bangalore,India,South Asia,Asia,3.083,2.98,3.16,0.064,6,32.2
+Delhi,India,South Asia,Asia,3.017,2.93,3.09,0.059,6,31.5
+Chennai,India,South Asia,Asia,2.982,2.93,3.05,0.046,6,31.2
+Hyderabad,India,South Asia,Asia,2.932,2.84,3.0,0.066,6,30.7

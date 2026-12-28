@@ -1,0 +1,95 @@
+{
+  "projeto": "Diagnóstico de fraude em transações simuladas (PaySim) — SQL",
+  "posicionamento": "Diagnóstico descritivo, não detector em tempo real. Lucas: júnior em dados, 5+ anos de administração/finanças/auditoria.",
+  "base_bruta_no_repositorio": false,
+  "credencial_bigquery_disponivel": false,
+  "csv_de_resultado_no_repositorio": false,
+  "validacao_sql": {
+    "fixture": "12 linhas sintéticas inventadas neste script, só para validar sintaxe/lógica das queries",
+    "queries_executadas": [
+      "pilar1_fluxo_diario",
+      "pilar2_origens_maior_volume",
+      "pilar3_share_por_tipo",
+      "pilar4_volume_por_hora",
+      "pilar5_fraude_por_tipo",
+      "pilar6_padrao_valor_sobre_saldo",
+      "pilar7_avaliacao_isflaggedfraud",
+      "pilar7b_matriz_flagged_por_tipo",
+      "pilar8_velocidade_origem_24h",
+      "pilar9_destinos_recorrentes_fraude"
+    ],
+    "linhas_retornadas_por_query_na_fixture": {
+      "pilar1_fluxo_diario": 3,
+      "pilar2_origens_maior_volume": 10,
+      "pilar3_share_por_tipo": 5,
+      "pilar4_volume_por_hora": 12,
+      "pilar5_fraude_por_tipo": 5,
+      "pilar6_padrao_valor_sobre_saldo": 10,
+      "pilar7_avaliacao_isflaggedfraud": 1,
+      "pilar7b_matriz_flagged_por_tipo": 5,
+      "pilar8_velocidade_origem_24h": 2,
+      "pilar9_destinos_recorrentes_fraude": 2
+    },
+    "checagens_manuais": {
+      "matriz_isflaggedfraud_esperada": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 7
+      },
+      "precisao_esperada": 0.5,
+      "recall_esperado": 0.25,
+      "transfer_valor_maior_igual_99pct_saldo": {
+        "transacoes": 3,
+        "fraudes": 2
+      },
+      "status": "passou (asserts no script)"
+    },
+    "aviso": "NENHUM número da fixture é resultado do PaySim."
+  },
+  "figuras_svg": [
+    "fluxo_diagnostico_ate_decisao.svg"
+  ],
+  "numeros_removidos_dos_relatorios_antigos": [
+    {
+      "afirmacao_antiga": "R$ 12 bilhões em perdas",
+      "motivo": "Soma de valores fraudulentos na escala da simulação PaySim, rebatizada em reais sem conversão nem resultado salvo. Sem a base, nem a soma é reproduzível."
+    },
+    {
+      "afirmacao_antiga": "TRANSFER 42,4% e CASH_OUT 34,5% do volume (77% juntos)",
+      "motivo": "Resultado de query não salvo no repositório; não reproduzível sem a base."
+    },
+    {
+      "afirmacao_antiga": "Pico de 640 mil transações às 18h",
+      "motivo": "Resultado de query não salvo; não reproduzível sem a base."
+    },
+    {
+      "afirmacao_antiga": "85% de probabilidade de fraude quando amount = oldbalanceOrg",
+      "motivo": "Não havia query desse padrão no projeto. A query foi criada (pilar 6); o número só volta com a tabela de resultado ao lado."
+    },
+    {
+      "afirmacao_antiga": "Redução de 40% das perdas (R$ 4,8 bilhões) com 2FA / bloqueio",
+      "motivo": "Cenário sem premissas (fração barrada, falsos positivos, atrito em cliente bom). Removido, não é ROI medido."
+    },
+    {
+      "afirmacao_antiga": "Clientes acima de R$ 90 milhões (risco HNW)",
+      "motivo": "Sem resultado salvo e com moeda da simulação rebatizada."
+    },
+    {
+      "afirmacao_antiga": "100% das fraudes em TRANSFER e CASH_OUT",
+      "motivo": "Plausível e conhecido do PaySim, mas sem tabela salva neste repo; vira hipótese a confirmar com o pilar 5 ao rodar a base."
+    },
+    {
+      "afirmacao_antiga": "Detecção de fraude / processamento em BigQuery comprovado",
+      "motivo": "O projeto é diagnóstico SQL; os gráficos versionados foram gerados localmente com DuckDB e o notebook BigQuery está sem outputs. Descrição corrigida: SQL pronto para BigQuery + execução local em DuckDB."
+    },
+    {
+      "afirmacao_antiga": "Queries cobrem window functions",
+      "motivo": "Não havia nenhuma. Adicionadas de verdade: share com SUM() OVER (), velocidade com RANGE 24h, RANK de destinos."
+    }
+  ],
+  "como_reproduzir_com_a_base": "python analise_corrigida.py --csv caminho/paysim.csv (DuckDB local) ou rode src/BigQuery_Analysis.sql no BigQuery substituindo seu_projeto.seu_dataset; salve as tabelas de resultado junto de qualquer número afirmado.",
+  "status": "sem_base_nenhum_resultado_reproduzivel",
+  "resultado_numerico": null,
+  "explicacao": "A base bruta PaySim não está no repositório, não há CSV de resultado salvo e não há credencial BigQuery neste ambiente. Portanto nenhum número de resultado (perda, share, pico, taxa) pode ser reproduzido ou defendido a partir deste repo. O que foi executado de verdade: as 10 consultas DuckDB sobre uma fixture sintética de 12 linhas, só para validar sintaxe/lógica."
+}

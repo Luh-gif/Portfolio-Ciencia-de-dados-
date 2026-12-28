@@ -1,0 +1,83 @@
+{
+  "registros": 11789,
+  "variaveis_numericas_no_kmeans": [
+    "age",
+    "monthly_income",
+    "daily_internet_hours",
+    "smartphone_usage_years",
+    "social_media_hours",
+    "online_payment_trust_score",
+    "tech_savvy_score",
+    "monthly_online_orders",
+    "monthly_store_visits",
+    "avg_online_spend",
+    "avg_store_spend",
+    "discount_sensitivity",
+    "return_frequency",
+    "avg_delivery_days",
+    "delivery_fee_sensitivity",
+    "free_return_importance",
+    "product_availability_online",
+    "impulse_buying_score",
+    "need_touch_feel_score",
+    "brand_loyalty_score",
+    "environmental_awareness",
+    "time_pressure_level"
+  ],
+  "variaveis_categoricas_so_para_perfil": [
+    "gender",
+    "city_tier",
+    "shopping_preference"
+  ],
+  "faltantes_total": 0,
+  "duplicados": 0,
+  "assimetria_maxima_abs": 0.128,
+  "correlacao_media_abs_entre_numericas": 0.006,
+  "correlacao_maxima_abs_entre_numericas": 0.0249,
+  "preferencia_compra_pct": {
+    "Store": 86.89,
+    "Online": 9.98,
+    "Hybrid": 3.13
+  },
+  "criterio_escolha_k": "maior silhouette médio (amostra de 5.000, seed 42) entre k=2..8; inércia reportada",
+  "k_escolhido": 2,
+  "silhouette_k_escolhido": 0.0349,
+  "seed": 42,
+  "estabilidade_ari_vs_outras_seeds": [
+    {
+      "seed_comparada": 0,
+      "ari_vs_seed_42": 0.0005
+    },
+    {
+      "seed_comparada": 1,
+      "ari_vs_seed_42": 0.0005
+    },
+    {
+      "seed_comparada": 7,
+      "ari_vs_seed_42": 0.0006
+    },
+    {
+      "seed_comparada": 123,
+      "ari_vs_seed_42": 0.0006
+    }
+  ],
+  "grupos": [
+    {
+      "grupo": "Grupo A",
+      "registros": 5878,
+      "gasto_aprox_total": 10611911473,
+      "gasto_aprox_mediano": 1311909.5,
+      "pct_registros": 49.86,
+      "pct_gasto_online_aproximado": 48.98
+    },
+    {
+      "grupo": "Grupo B",
+      "registros": 5911,
+      "gasto_aprox_total": 11055393707,
+      "gasto_aprox_mediano": 1429360.0,
+      "pct_registros": 50.14,
+      "pct_gasto_online_aproximado": 51.02
+    }
+  ],
+  "aviso": "Silhouette próximo de zero e ARI próximo de zero indicam ausência de estrutura natural de grupos nesta base; os grupos são uma partição mecânica, não personas validadas. Fonte e moeda da base não documentadas."
+}
