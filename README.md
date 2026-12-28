@@ -72,4 +72,12 @@ python -m pytest                                          # testes
 
 ---
 
-**Lucas Nascimento Oliveira** — Cientista de Dados 
+**Lucas Nascimento Oliveira** — Cientista de Dados
+
+## Contato
+
+Quer organizar o financeiro da sua empresa ou entender seus números com
+evidência? Fala comigo:
+
+- **WhatsApp:** [+55 11 94551-7426](https://wa.me/5511945517426)
+- **E-mail:** [Bloomix81@gmail.com](mailto:Bloomix81@gmail.com)
