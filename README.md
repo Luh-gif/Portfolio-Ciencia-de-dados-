@@ -72,5 +72,4 @@ python -m pytest                                          # testes
 
 ---
 
-**Lucas Nascimento Oliveira** — administração, finanças e auditoria
-aplicados a dados. Número bom é número que eu consigo defender.
+**Lucas Nascimento Oliveira** — Cientista de Dados 
